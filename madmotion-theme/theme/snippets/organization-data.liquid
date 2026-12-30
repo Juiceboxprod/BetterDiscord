@@ -1,0 +1,14 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": {{ shop.name | json }},
+  "url": {{ shop.url | json }},
+  {%- if settings.logo %}
+  "logo": {{ settings.logo | image_url: width: 600 | prepend: "https:" | json }},
+  {%- endif %}
+  "foundingDate": "2018",
+  "address": { "@type": "PostalAddress", "addressLocality": "Louisville", "addressRegion": "KY", "addressCountry": "US" },
+  "sameAs": [{{ settings.instagram_url | json }}{% if settings.youtube_url != blank %}, {{ settings.youtube_url | json }}{% endif %}{% if settings.tiktok_url != blank %}, {{ settings.tiktok_url | json }}{% endif %}]
+}
+</script>

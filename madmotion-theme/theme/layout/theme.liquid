@@ -11,6 +11,7 @@
   <title>{{ page_title }}{% if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
   {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
   {% render 'meta-tags' %}
+  {%- if template.name == 'index' -%}{% render 'organization-data' %}{%- endif -%}
   {% render 'theme-styles' %}
   <script>document.documentElement.className = 'js';</script>
   <script src="{{ 'theme.js' | asset_url }}" defer></script>

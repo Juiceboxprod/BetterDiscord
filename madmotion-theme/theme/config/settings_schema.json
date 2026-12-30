@@ -4,7 +4,8 @@
     { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Upload the original artwork, ideally a transparent PNG or SVG in white." },
     { "type": "range", "id": "logo_height", "label": "Logo height", "min": 20, "max": 72, "step": 2, "unit": "px", "default": 34 },
     { "type": "image_picker", "id": "favicon", "label": "Favicon" },
-    { "type": "text", "id": "brand_font_file", "label": "Art Dystopia font file name", "info": "Upload your licensed .woff2 in Content > Files, then type its exact file name here, e.g. art-dystopia.woff2" }
+    { "type": "text", "id": "brand_font_file", "label": "Art Dystopia font file name", "info": "Upload your licensed .woff2 in Content > Files, then type its exact file name here, e.g. art-dystopia.woff2" },
+    { "type": "checkbox", "id": "show_placeholders", "label": "Show empty photo placeholders to visitors", "info": "Placeholders always show in the theme editor.", "default": false }
   ] },
   { "name": "Typography", "settings": [ { "type": "font_picker", "id": "body_font", "label": "Body font", "default": "assistant_n4" } ] },
   { "name": "Colors", "settings": [

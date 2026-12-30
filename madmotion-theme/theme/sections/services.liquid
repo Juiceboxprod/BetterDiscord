@@ -17,7 +17,7 @@
           </div>
           {%- if block.settings.image -%}
             <div class="service__media">{% render 'image', image: block.settings.image, sizes: '(min-width: 750px) 30vw, 100vw' %}</div>
-          {%- elsif section.settings.show_placeholders -%}
+          {%- elsif request.design_mode or settings.show_placeholders -%}
             <div class="service__media">{% render 'placeholder', label: 'Placeholder: sample photo' %}</div>
           {%- endif -%}
         </li>
@@ -35,8 +35,7 @@
     { "type": "url", "id": "link", "label": "Heading link" },
     { "type": "text", "id": "link_label", "label": "Heading link label" },
     { "type": "url", "id": "contact_url", "label": "Quote page" },
-    { "type": "text", "id": "button_label", "label": "Quote link label", "default": "Request a quote" },
-    { "type": "checkbox", "id": "show_placeholders", "label": "Show placeholders for missing photos", "default": true }
+    { "type": "text", "id": "button_label", "label": "Quote link label", "default": "Request a quote" }
   ],
   "blocks": [
     {

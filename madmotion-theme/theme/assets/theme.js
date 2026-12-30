@@ -165,6 +165,13 @@
     });
   }
 
+  /* Gift card recipient: Shopify only emails them when the flag is submitted too */
+  document.addEventListener('input', (e) => {
+    if (e.target.name !== 'properties[Recipient email]') return;
+    const flag = $('[data-gift-flag]', e.target.form);
+    if (flag) flag.disabled = e.target.value.trim() === '';
+  });
+
   async function initRecommendations(el) {
     try {
       const res = await fetch(el.dataset.url);

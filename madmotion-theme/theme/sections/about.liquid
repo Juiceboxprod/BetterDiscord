@@ -1,6 +1,7 @@
 {%- assign heading_link = section.settings.link | default: '/pages/about-mad-motion-media' -%}
 <section class="section section--surface">
   <div class="wrap split">
+    {%- if section.settings.image or request.design_mode or settings.show_placeholders -%}
     <div class="split__media" data-reveal>
       {%- if section.settings.image -%}
         {% render 'image', image: section.settings.image, sizes: '(min-width: 750px) 45vw, 100vw' %}
@@ -8,6 +9,7 @@
         {% render 'placeholder', label: 'Placeholder: your profile photo' %}
       {%- endif -%}
     </div>
+    {%- endif -%}
     <div class="split__body" data-reveal>
       <p class="eyebrow">{{ section.settings.eyebrow }}</p>
       <h2 class="display">{{ section.settings.heading }}</h2>

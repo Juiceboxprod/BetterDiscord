@@ -2,7 +2,32 @@
 {%- liquid
   assign limit = section.settings.limit
   assign featured_only = section.settings.featured_only
+  assign placeholders = false
+  if request.design_mode or settings.show_placeholders
+    assign placeholders = true
+  endif
+  assign has_work = placeholders
+  if shop.metaobjects.project.values.size > 0
+    assign has_work = true
+  endif
+  for block in section.blocks
+    if block.settings.image
+      assign has_work = true
+    endif
+  endfor
 -%}
+{%- if has_work == false and template.name == 'index' -%}
+  {%- comment -%} Nothing to show yet: leave the homepage section out {%- endcomment -%}
+{%- elsif has_work == false -%}
+  <section class="section section--tight">
+    <div class="wrap">
+      <p class="muted">{{ 'work.coming' | t }}</p>
+      {%- if settings.instagram_url != blank -%}
+        <a class="btn btn--ghost" href="{{ settings.instagram_url }}" target="_blank" rel="noopener">Instagram {{ settings.instagram_handle }}</a>
+      {%- endif -%}
+    </div>
+  </section>
+{%- else -%}
 <section class="section section--{{ section.settings.padding }}" id="work-{{ section.id }}">
   <div class="wrap">
     {% render 'section-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, link: heading_link, link_label: section.settings.link_label %}
@@ -30,6 +55,7 @@
       {%- endpaginate -%}
       {%- if shown == 0 -%}
         {%- for block in section.blocks limit: limit -%}
+          {%- if block.settings.image == blank and placeholders == false -%}{%- continue -%}{%- endif -%}
           <div class="work-grid__block" {{ block.shopify_attributes }}>
             {% render 'project-card', title: block.settings.title, category: block.settings.category, context: block.settings.context, image: block.settings.image, url: block.settings.link %}
           </div>
@@ -39,6 +65,7 @@
     <p class="muted" data-filter-empty hidden>{{ 'work.empty' | t }}</p>
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {

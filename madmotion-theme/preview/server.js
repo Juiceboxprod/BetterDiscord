@@ -109,6 +109,7 @@ const settings = {};
 for (const g of JSON.parse(read('config/settings_schema.json'))) for (const s of g.settings || []) if (s.default !== undefined) settings[s.id] = s.default;
 Object.assign(settings, JSON.parse(read('config/settings_data.json')).current);
 for (const k in settings) settings[k] = resolve(k, settings[k]);
+if (process.env.PLACEHOLDERS) settings.show_placeholders = true;
 settings.body_font = { family: 'system-ui', fallback_families: 'sans-serif' };
 
 let cartItems = [];

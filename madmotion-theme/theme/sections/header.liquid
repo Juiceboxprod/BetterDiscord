@@ -46,7 +46,7 @@
       {% render 'icon', name: 'bag' %}<span class="visually-hidden">{{ 'general.cart' | t }}</span>
       <span class="cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
     </a>
-    <a class="btn btn--small header__book" href="{{ contact_url }}">{{ section.settings.cta_label }}</a>
+    <a class="btn btn--small header__book" href="{{ contact_url }}"><span class="header__book-full">{{ section.settings.cta_label }}</span><span class="header__book-short">{{ section.settings.cta_short }}</span></a>
   </div>
 </header>
 
@@ -103,7 +103,8 @@
     { "type": "url", "id": "shop_url", "label": "Shop link" },
     { "type": "url", "id": "about_url", "label": "About link" },
     { "type": "url", "id": "contact_url", "label": "Contact / booking link" },
-    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Book a Project" }
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Book a Project" },
+    { "type": "text", "id": "cta_short", "label": "Button label on phones", "default": "Book" }
   ]
 }
 {% endschema %}

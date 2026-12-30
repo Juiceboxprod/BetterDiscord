@@ -41,6 +41,11 @@ Customize > Home > **Intro screen** changes the photo, text, button, how often i
 hide or remove the section to turn it off. Replay it by adding `?intro=1` to the homepage address. It is skipped for
 visitors with reduced motion enabled or JavaScript off, and it does not show when someone lands on another page.
 
+## Before you have portfolio photos
+Visitors never see "Placeholder" tiles: the homepage portfolio section stays hidden until a project has a photo, the
+Work page shows a short note with your Instagram, and empty service and profile photo slots collapse. Placeholders
+still appear in Customize. To show them everywhere: Theme settings > Brand > Show empty photo placeholders.
+
 ## Adding portfolio projects (no code)
 Quick way: Customize > Portfolio gallery > add a **Project** block (photo, title, category, context, optional link).
 Without a link the photo opens full size. The home and Work pages each have their own blocks.
@@ -76,6 +81,8 @@ Run against the local renderer (an approximation of Shopify) in Chromium:
 - Shopify Theme Check (recommended rules): 0 offenses.
 - Widths 360, 390, 768, 1100, 1440: no horizontal overflow on the 12 pages checked.
 - axe accessibility scan at 390 and 1440: 0 violations on those pages.
+- Intro screen: passed at 390x844, 360x640, 844x390 and 1440x900 (open, spotlight, Enter, Escape, once per visit, auto-enter).
+- Visitor view with no portfolio photos: no placeholder text, booking button visible at 360 to 1440.
 - Passed: mobile menu (open, Escape, focus return), portfolio filters, variant price/URL/sold-out,
   add to cart, quantity, remove, empty cart, service prefill, required-field blocking, no-JavaScript fallbacks.
 
