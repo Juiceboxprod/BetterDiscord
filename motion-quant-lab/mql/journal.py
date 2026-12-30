@@ -19,8 +19,19 @@ def home():
     return p
 
 
+def book():
+    """Practice keys get their own records, so practice results never mix with real ones."""
+    try:
+        practice = json.loads((home() / "alpaca.json").read_text()).get("paper", False)
+    except FileNotFoundError:
+        practice = False
+    path = home() / "practice" if practice else home()
+    path.mkdir(exist_ok=True)
+    return path
+
+
 def _file():
-    return home() / "trades.json"
+    return book() / "trades.json"
 
 
 def trades():

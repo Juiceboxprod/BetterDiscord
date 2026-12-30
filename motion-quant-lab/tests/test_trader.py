@@ -137,6 +137,32 @@ class Trading(unittest.TestCase):
         self.assertEqual(stat.S_IMODE(broker.key_file().stat().st_mode), 0o600)
         self.assertNotIn("secret", str(app.AUTO))
 
+    def test_practice_and_real_records_stay_apart(self):
+        broker.save_keys("a", "b", paper=True)
+        self.buy()
+        self.assertEqual(len(journal.trades()), 1)
+        broker.save_keys("a", "b", paper=False)
+        self.assertEqual((journal.trades(), trader.state()["last_buy_key"]), ([], {}))
+
+    def test_auto_leaves_your_own_buys_and_stops_on_new_keys(self):
+        real = broker.load, data.candles, data.ticker, app.advice.advise
+        broker.load = lambda: self.b
+        data.candles = lambda coin: series(now=int(time.time()))
+        data.ticker = lambda coin: (100.0, time.time())
+        app.advice.advise = lambda rule, c, q, now, trade=None: dict(SIGNAL, action="SELL" if trade else "WAIT")
+        app._cache.clear()
+        try:
+            self.buy()  # bought by hand
+            app.AUTO.update(on=True, rule="trend", key="k")
+            app.auto_step()
+            self.assertIsNone(journal.trades()[0]["closed"])
+            app.AUTO["key"] = "other"
+            app.auto_step()
+            self.assertFalse(app.AUTO["on"])
+        finally:
+            app.AUTO["on"] = False
+            broker.load, data.candles, data.ticker, app.advice.advise = real
+
     def test_auto_is_off_at_start_and_buys_once(self):
         self.assertFalse(app.AUTO["on"])
         real = broker.load, data.candles, data.ticker, app.advice.advise
@@ -149,7 +175,7 @@ class Trading(unittest.TestCase):
             trader.set_dollars(100)
             app.auto_step()
             self.assertEqual(self.b.submitted, [])  # off: nothing is bought
-            app.AUTO.update(on=True, rule="trend")
+            app.AUTO.update(on=True, rule="trend", key="k")
             app.auto_step()
             trader.sell(self.b, "BTC", "SELL")
             app.auto_step()  # same signal: must not buy BTC back

@@ -52,7 +52,7 @@ def account():
     return out
 
 
-def place(side, coin, rule, dollars=None):
+def place(side, coin, rule, dollars=None, auto=False):
     """Send one real order. A sale is judged by the rule the trade was opened with."""
     b = broker.load()
     if not b:
@@ -65,7 +65,7 @@ def place(side, coin, rule, dollars=None):
         if side == "buy":
             if signal["stale"]:
                 raise trader.TradeError("Price data is not current, so no order was sent.")
-            return trader.buy(b, coin, rule, dollars, advice.atr(candles), signal)
+            return trader.buy(b, coin, rule, dollars, advice.atr(candles), signal, auto)
         return trader.sell(b, coin, signal["action"])
     finally:
         _cache.pop(("cash", b.base), None)
@@ -77,6 +77,8 @@ def auto_step():
     if not b:
         AUTO["on"] = False
         return
+    if AUTO["on"] and b.headers["APCA-API-KEY-ID"] != AUTO.get("key"):
+        AUTO.update(on=False, note="The Alpaca keys changed, so auto trading turned off.")
     for coin in data.PRODUCTS:
         try:
             trader.sync(b, coin)
@@ -86,14 +88,14 @@ def auto_step():
             rule = trade["rule"] if trade else AUTO["rule"]
             candles, quote, _ = market(coin)
             signal = advice.advise(rule, candles, quote, time.time(), trade)
-            if trade and trade.get("broker") and signal["action"] == "SELL":
+            if trade and trade.get("auto") and signal["action"] == "SELL":
                 place("sell", coin, rule)
                 AUTO["note"] = f"Auto sold {coin} at {time.strftime('%H:%M')}."
             elif not trade and signal["action"] == "BUY":
                 s = trader.state()
                 # One buy per coin per signal, so a stopped-out trade is not bought straight back.
                 if s["last_buy_key"].get(coin) != signal["key"]:
-                    place("buy", coin, rule, s["dollars"])
+                    place("buy", coin, rule, s["dollars"], auto=True)
                     AUTO["note"] = f"Auto bought {coin} at {time.strftime('%H:%M')}."
         except (trader.TradeError, broker.BrokerError, broker.Unknown, ValueError) as exc:
             AUTO["note"] = f"{coin}: {exc}"
@@ -179,7 +181,8 @@ class Handler(BaseHTTPRequestHandler):
                     if body["rule"] not in strategies.NAMES:
                         raise ValueError("Unknown rule.")
                     trader.set_dollars(body["dollars"])
-                    AUTO.update(on=True, rule=body["rule"], note="Auto trading is on.")
+                    AUTO.update(on=True, rule=body["rule"], note="Auto trading is on.",
+                                key=broker.load().headers["APCA-API-KEY-ID"])
                 else:
                     AUTO.update(on=False, note="Auto trading is off. Stop orders stay at Alpaca.")
                 return self.send(200, {"on": AUTO["on"]})

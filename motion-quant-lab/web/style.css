@@ -26,6 +26,9 @@ h2{font-size:16px;margin:0 0 10px}.dim{color:var(--dim);font-weight:400}
 @keyframes flashg{50%{background:#0b7a4b}}@keyframes flashr{50%{background:#8d1f36}}
 .row{display:flex;flex-wrap:wrap;gap:10px}label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim);flex:1;min-width:130px}label[hidden]{display:none}
 input{width:100%;font-size:15px;color:var(--text)}
+#mode{position:sticky;top:0;z-index:4;text-align:center;font-weight:900;font-size:16px;padding:10px;background:#45397f}
+#mode.real{background:#d1002f;color:#fff}#mode.practice{background:#1769ff;color:#fff}
+body.real #live{outline:3px solid #d1002f;outline-offset:8px;border-radius:8px}
 #error{color:var(--red);margin-left:10px}
 #order.sell{background:var(--red);color:#fff}#order{margin-right:10px}#auto.on{background:var(--green);color:#062b1a}
 #chart{width:100%;display:block}

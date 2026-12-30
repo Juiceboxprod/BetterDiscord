@@ -39,7 +39,15 @@ code has never run against the real Alpaca service.
 - **Auto trade** is off every time the app starts. When on, it buys your chosen amount per coin on BUY
   and sells on SELL, without asking. It runs only while the Terminal window is open and the Mac is awake.
   At most one automatic buy per coin per daily signal. Turning it off leaves stop orders in place.
+- Auto sells only trades it bought itself. Your own BUY NOW trades stay yours (their stop order remains).
 - It sells only what it bought, not other coins you hold there.
+- The bar at the top says **REAL MONEY** (red), **PRACTICE** (blue) or **NOT CONNECTED** (grey).
+  Practice and real trades are kept in separate records.
+
+## Add money
+You add money in your Alpaca account on their website, never in this app. Use their deposit or funding
+page to link your bank and transfer (ACH bank transfers usually take 1 to 3 business days; this comes from
+third-party reviews, so confirm it on Alpaca's site). The cash then appears in the app's Alpaca panel.
 - Profit figures for Alpaca trades estimate the sell fee at 0.25%. Alpaca's statements are the record.
 - Signals come from Coinbase prices and orders fill at Alpaca, so prices differ slightly.
 
@@ -73,13 +81,19 @@ studies of day traders find most lose money (Barber et al.; Chague et al. on Bra
 The forward log (`~/.motion-quant-lab/forward_log.jsonl`) records each rule's call once per day the app is
 open. It is the only truly unseen evidence. Review it after several months.
 
+## Round 2: two more ideas, four more coins
+A team vote of three rules and a buffered 200-day trend rule were written down in
+[research/PREREGISTRATION_2.md](research/PREREGISTRATION_2.md) before testing. **Neither qualified**
+([research/RESULTS_2.md](research/RESULTS_2.md)), so neither was added. Both lost money on XRP.
+
 ## Tests
+    python3 research/run_round2.py       # round 2
     python3 -m unittest discover -s tests
     python3 research/run_research.py     # recompute results from the bundled data
     python3 research/fetch_data.py       # download the data again, with checksum checks
 
 ## Test status
-- 22 automated tests pass (Linux, Python 3.13): no look-ahead, next-open fills, stale data, stop alerts,
+- 24 automated tests pass (Linux, Python 3.13): no look-ahead, next-open fills, stale data, stop alerts,
   sizing, journal math, request protection, forward log, and orders against a **simulated** Alpaca (stop
   placement, lost replies, no double orders, auto mode).
 - Buy, sell and the auto switch clicked through in Chromium against the simulated Alpaca.

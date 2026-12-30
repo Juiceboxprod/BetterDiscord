@@ -1,15 +1,19 @@
 """Rebuild research/data/*.csv from Binance's public archive, verifying published checksums."""
-import csv, datetime as dt, hashlib, http.client, io, pathlib, time, urllib.request, zipfile
+import csv, datetime as dt, hashlib, http.client, io, pathlib, time, urllib.error, urllib.request, zipfile
 
 BASE = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision/data/spot/monthly/klines"
 OUT = pathlib.Path(__file__).parent / "data"
 
 
-def get(url):
+def get(url, missing_ok=False):
     for attempt in range(6):
         try:
             with urllib.request.urlopen(url, timeout=60) as r:
                 return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404 and missing_ok:
+                return None  # not listed yet
+            raise
         except (OSError, http.client.HTTPException):
             if attempt == 5:
                 raise
@@ -23,7 +27,9 @@ def fetch(symbol):
             if (year, month) < (2017, 8) or (year, month) > (2026, 11):
                 continue
             url = f"{BASE}/{symbol}/1d/{symbol}-1d-{year}-{month:02d}.zip"
-            blob = get(url)
+            blob = get(url, missing_ok=not rows)
+            if blob is None:
+                continue
             want = get(url + ".CHECKSUM").split()[0].decode()
             if hashlib.sha256(blob).hexdigest() != want:
                 raise SystemExit(f"checksum mismatch: {url}")
@@ -48,5 +54,6 @@ def fetch(symbol):
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for s in ("BTCUSDT", "ETHUSDT"):
+    import sys
+    for s in sys.argv[1:] or ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT", "LTCUSDT"):
         fetch(s)

@@ -26,7 +26,7 @@ class TradeError(Exception):
 
 def state():
     try:
-        s = json.loads((journal.home() / "broker_state.json").read_text())
+        s = json.loads((journal.book() / "broker_state.json").read_text())
     except FileNotFoundError:
         s = {}
     for key, default in (("pending", {}), ("last_buy_key", {}), ("dollars", 0)):
@@ -35,7 +35,7 @@ def state():
 
 
 def save_state(s):
-    path = journal.home() / "broker_state.json"
+    path = journal.book() / "broker_state.json"
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(s))
     tmp.replace(path)
@@ -67,7 +67,7 @@ def _filled(order):
     return qty, float(order.get("filled_avg_price") or 0) if qty else 0.0
 
 
-def buy(b, coin, rule, dollars, atr, signal):
+def buy(b, coin, rule, dollars, atr, signal, auto=False):
     dollars = journal._number(dollars, "Amount")
     if signal["stale"]:
         raise TradeError("Price data is not current, so no order was sent.")
@@ -85,7 +85,7 @@ def buy(b, coin, rule, dollars, atr, signal):
             raise TradeError(f"Only ${cash:,.2f} is available at Alpaca.")
         cid = "mql-buy-" + uuid.uuid4().hex[:16]
         s["pending"][coin] = {"cid": cid, "rule": rule, "atr": atr, "before": b.holding(coin),
-                              "signal": signal["action"], "why": signal["why"], "sent": time.time()}
+                              "signal": signal["action"], "why": signal["why"], "sent": time.time(), "auto": auto}
         s["last_buy_key"][coin] = signal["key"]
         save_state(s)
         try:
@@ -131,7 +131,7 @@ def _resolve_buy(b, coin):
         journal.add({"id": uuid.uuid4().hex[:8], "coin": coin, "rule": p["rule"], "opened": int(time.time()),
                      "buy_price": price, "dollars": round(qty * price, 2), "qty": held, "buy_fee": 0.0,
                      "stop": round(stop if stop > 0 else price * 0.9, 2), "signal_at_buy": p["signal"],
-                     "why_at_buy": p["why"], "closed": None, "broker": True, "buy_cid": p["cid"],
+                     "why_at_buy": p["why"], "closed": None, "broker": True, "auto": p.get("auto", False), "buy_cid": p["cid"],
                      "left": held, "proceeds": 0.0, "fees": 0.0, "stop_cid": None, "sell_cid": None,
                      "sent": 0, "signal_at_sell": None})
     s["pending"].pop(coin)

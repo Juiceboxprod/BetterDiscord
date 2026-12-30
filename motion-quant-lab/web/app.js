@@ -75,6 +75,7 @@ async function refresh() {
   } catch (e) {
     if (mine !== seq) return;
     state = null;
+    $("mode").textContent = "⚠️ Lost contact with the app. Check your Alpaca account directly."; $("mode").className = "";
     $("hero").className = "card WAIT"; $("signal").textContent = "WAIT";
     $("price").textContent = "—"; $("age").textContent = "";
     $("why").replaceChildren(el("li", "Lost contact with the app. Is its window still open?"));
@@ -149,21 +150,34 @@ async function post(path, body) {
   if (!r.ok) throw new Error(j.error);
   return j;
 }
+const MODES = {
+  real: "🔴 REAL MONEY: the buttons here spend your actual cash",
+  practice: "🔵 PRACTICE: Alpaca practice account, no real money moves",
+  off: "⚪ NOT CONNECTED: this screen cannot spend money (you can log trades made elsewhere)",
+};
+function showMode(a) {
+  const mode = !a.connected ? "off" : a.paper ? "practice" : "real";
+  $("mode").textContent = MODES[mode] + (a.auto ? " · 🤖 AUTO IS ON" : "");
+  $("mode").className = document.body.className = mode;
+  $("scoreTitle").textContent = mode === "practice" ? "Practice scoreboard" : "Real money scoreboard";
+}
 function renderLive() {
   const a = state.account, t = state.trade;
+  showMode(a);
   $("live").hidden = !a.connected; $("connectHint").hidden = a.connected;
   $("manual").hidden = a.connected && (!t || (t.broker && !liveError.includes("by hand")));
   celebrate(state.trades);
   if (!a.connected) return;
   $("liveTitle").textContent = `Alpaca ${a.paper ? "PRACTICE" : "REAL MONEY"} · cash ${money(a.cash)}`;
   if (!$("dollars").value && document.activeElement !== $("dollars")) $("dollars").value = a.dollars || "";
-  $("order").textContent = t ? `SELL ${coin} NOW` : `BUY ${coin} NOW`;
+  $("order").textContent = `${t ? "SELL" : "BUY"} ${coin} NOW ${a.paper ? "(practice)" : "(real $)"}`;
   $("order").classList.toggle("sell", !!t);
   $("order").disabled = busy || (t ? !t.broker : state.signal.stale);
   $("auto").textContent = `🤖 Auto trade: ${a.auto ? "ON (" + a.auto_rule + ")" : "OFF"}`;
   $("auto").classList.toggle("on", a.auto);
   const stop = t && t.broker ? (t.stop_cid ? `Stop order at ${money(t.stop)} is at Alpaca.` : `No stop order at Alpaca! ${t.stop_error || ""}`) : "";
-  $("liveNote").textContent = [liveError, a.error, a.note, stop].filter(Boolean).join(" ");
+  const own = a.auto && t && t.broker && !t.auto ? "Auto will not sell this one: you bought it yourself." : "";
+  $("liveNote").textContent = [liveError, a.error, a.note, own, stop].filter(Boolean).join(" ");
 }
 /* Ring for trades made while watching, including automatic ones. */
 function celebrate(trades) {
@@ -186,8 +200,8 @@ $("order").onclick = async () => {
   await refresh();
 };
 $("auto").onclick = async () => {
-  const on = !state.account.auto, rule = $("rule").value, dollars = $("dollars").value;
-  if (on && !confirm(`Auto trade REAL orders with the ${rule} rule?\n\nUp to $${dollars || 0} per coin, without asking again. ` +
+  const on = !state.account.auto, kind = state.account.paper ? "PRACTICE" : "REAL MONEY", rule = $("rule").value, dollars = $("dollars").value;
+  if (on && !confirm(`Auto trade ${kind} orders with the ${rule} rule?\n\nUp to $${dollars || 0} per coin, without asking again. ` +
       `If it says BUY now, it buys right away. This rule failed testing and you can lose money.`)) return;
   liveError = "";
   try { await post("/api/auto", {on, rule, dollars}); } catch (e) { liveError = e.message; }
@@ -198,7 +212,7 @@ $("auto").onclick = async () => {
 function renderScore() {
   const s = state.stats;
   $("stats").replaceChildren(...[
-    ["Real profit / loss", money(s.total_pnl), s.total_pnl > 0 ? "up" : s.total_pnl < 0 ? "down" : ""],
+    ["Profit / loss", money(s.total_pnl), s.total_pnl > 0 ? "up" : s.total_pnl < 0 ? "down" : ""],
     ["Trades closed", s.closed], ["Winners", s.wins], ["Followed-the-signal streak 🔥", s.streak],
   ].map(([label, value, cls]) => { const d = el("div", label, "dim"); d.append(el("b", value, cls || "")); return d; }));
   $("cards").replaceChildren(...state.trades.map(t => {
