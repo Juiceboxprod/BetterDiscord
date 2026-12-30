@@ -5,7 +5,7 @@
   assign mobile = section.settings.image_mobile | default: image
   assign video = section.settings.video
 -%}
-<section class="hero hero--{{ section.settings.height }}" style="--overlay: {{ section.settings.overlay | divided_by: 100.0 }};">
+<section class="hero hero--{{ section.settings.height }}{% if image and section.settings.image_mobile == blank %} hero--split{% endif %}" style="--overlay: {{ section.settings.overlay | divided_by: 100.0 }};">
   <div class="hero__media">
     {%- if image -%}
       <picture>

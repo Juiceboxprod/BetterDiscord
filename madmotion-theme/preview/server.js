@@ -79,9 +79,36 @@ const products = [
   product('fixture-print', 'Fixture 3D Print', '3D Prints', [variant(5, ['Default Title'], 1200, false)], []),
   product('fixture-sticker', 'Fixture Sticker (no image)', 'Accessories', [variant(6, ['Default Title'], 400)], [], { noImages: true }),
 ];
+// STORE_DIR=<folder with products.json, mad-motion.json, img/> previews public store data.
+const STORE = process.env.STORE_DIR;
+if (STORE) {
+  const cents = (v) => Math.round(Number(v) * 100);
+  const local = (src) => '/store-img/' + path.basename(src.split('?')[0]);
+  const list = JSON.parse(fs.readFileSync(path.join(STORE, 'products.json'))).products;
+  products.length = 0;
+  for (const x of list) {
+    const variants = x.variants.map((v) => ({ ...variant(v.id, [v.option1], cents(v.price), v.available, v.requires_shipping), title: v.title }));
+    const pr = product(x.handle, x.title, x.product_type, variants, x.options[0].name === 'Title' ? [] : [x.options[0].name]);
+    pr.media = x.images.map((i) => ({ src: local(i.src), alt: x.title, id: i.id, media_type: 'image', preview_image: { src: local(i.src) } }));
+    pr.images = pr.media; pr.featured_image = pr.media[0] || null; pr.description = x.body_html;
+    products.push(pr);
+  }
+}
+const pick = (h) => products.find((x) => x.handle === h);
+const coll = (handle, title, items) => ({ handle, title, url: '/collections/' + handle, products: items, products_count: items.length });
+const merch = STORE ? coll('mad-motion', 'MAD MOTION MERCH', JSON.parse(fs.readFileSync(path.join(STORE, 'mad-motion.json'))).products.map((x) => pick(x.handle))) : null;
+function resolve(key, value) {
+  if (typeof value !== 'string' && !Array.isArray(value)) return value;
+  if (Array.isArray(value)) return STORE ? value.map((h) => coll(h, h.replace(/-/g, ' '), h === 'mad-motion' ? merch.products : products)) : [];
+  if (value.startsWith('shopify://shop_images/')) return STORE ? { src: '/store-img/' + value.split('/').pop(), alt: '' } : null;
+  if (key === 'collection') return merch || '';
+  if (key === 'spotlight') return pick(value) || '';
+  return value;
+}
 const settings = {};
 for (const g of JSON.parse(read('config/settings_schema.json'))) for (const s of g.settings || []) if (s.default !== undefined) settings[s.id] = s.default;
 Object.assign(settings, JSON.parse(read('config/settings_data.json')).current);
+for (const k in settings) settings[k] = resolve(k, settings[k]);
 settings.body_font = { family: 'system-ui', fallback_families: 'sans-serif' };
 
 let cartItems = [];
@@ -102,7 +129,8 @@ function withDefaults(type, conf) {
   const schema = JSON.parse(/{% schema %}([\s\S]*?){% endschema %}/.exec(src)[1]);
   const defs = (list) => Object.fromEntries((list || []).filter((s) => s.id).map((s) => [s.id, s.default ?? null]));
   const st = { ...defs(schema.settings), ...(conf.settings || {}) };
-  for (const k in st) if (typeof st[k] === 'string' && st[k].startsWith('shopify://')) st[k] = st[k].replace('shopify:/', '');
+  for (const k in st) if (typeof st[k] === 'string' && st[k].startsWith('shopify://') && !st[k].includes('shop_images')) st[k] = st[k].replace('shopify:/', '');
+  for (const k in st) st[k] = resolve(k, st[k]);
   if (type === 'footer') st.menu = { links: [] };
   const blocks = (conf.block_order || []).map((id) => {
     const b = conf.blocks[id];
@@ -134,8 +162,9 @@ async function page(template, extra = {}) {
 http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://x');
-    const send = (body, type = 'text/html', code = 200) => { res.writeHead(code, { 'content-type': type + '; charset=utf-8' }); res.end(body); };
+    const send = (body, type = 'text/html', code = 200) => { res.writeHead(code, { 'content-type': type.startsWith('image') ? type : type + '; charset=utf-8' }); res.end(body); };
     const p = url.pathname;
+    if (STORE && p.startsWith('/store-img/')) return send(fs.readFileSync(path.join(STORE, 'img', path.basename(p))), 'image/' + (p.endsWith('.png') ? 'png' : 'jpeg'));
     if (p.startsWith('/assets/')) return send(read('assets/' + path.basename(p)), p.endsWith('.css') ? 'text/css' : 'text/javascript');
     let body = '';
     for await (const c of req) body += c;

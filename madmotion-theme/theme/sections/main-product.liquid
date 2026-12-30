@@ -1,7 +1,7 @@
 {%- liquid
   assign current = product.selected_or_first_available_variant
   assign digital = false
-  if current.requires_shipping == false and product.gift_card? == false
+  if current.requires_shipping == false and product.gift_card? != true
     assign digital = true
   endif
   assign form_id = 'product-form-' | append: section.id

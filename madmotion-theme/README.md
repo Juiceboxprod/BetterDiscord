@@ -3,22 +3,22 @@
 A native Shopify Online Store 2.0 theme. `theme/` is the source; `dist/mad-motion-theme.zip` is what you upload.
 No build step, no apps, no extra hosting. Products, cart and checkout come from your existing store.
 
-**Status:** built and tested against local fixtures only. It has not been uploaded to or compared with your store.
+**Status:** matched to your public storefront (current theme: Horizon 4.1.5) and tested locally. Not yet uploaded to your store.
 
 ## Install (your live theme is not touched)
 1. Shopify admin > Online Store > Themes > Add theme / Import theme > upload `dist/mad-motion-theme.zip`.
 2. It appears unpublished in the theme library. Use **Preview** and **Customize**. Do not press Publish yet.
-3. Content > Menus: create a "Shop" menu from your existing collections. Select it in Customize > Header > Shop dropdown menu.
-4. Online Store > Pages: you need pages with handles `work`, `services`, `about`, `contact`. Keep any that exist; do not rename handles.
+3. The theme already points at your logo, hero photo, `mad-motion` collection, LUT pack and existing pages
+   (`work`, `services`, `about-mad-motion-media`, `contact`). Check each appears; re-pick in Customize if one is blank.
 
 ### Previewing those pages before publishing
 The page template dropdown lists only the live theme's templates. While previewing this theme, add `?view=` to the address:
-`/pages/work?view=work`, `/pages/services?view=services`, `/pages/about?view=about`, `/pages/contact?view=contact`.
+`/pages/work?view=work`, `/pages/services?view=services`, `/pages/about-mad-motion-media?view=about`, `/pages/contact?view=contact`.
 Until templates are assigned (after publishing), the plain addresses show a basic page.
 
 ## Publish and roll back
 Publish only when you are happy. Then immediately assign templates: each page > Theme template (`work`, `services`,
-`about`, `contact`), and your LUT pack product > Theme template `digital`.
+`about` for the About page, `contact`), and your LUT pack product > Theme template `digital`.
 Roll back: Themes > your old theme > Publish. It stays in the library. Page and product template choices are store
 data, so note the previous values before changing them.
 App embeds are per theme: check Customize > App embeds and switch on the ones your current theme uses.
@@ -26,7 +26,7 @@ App embeds are per theme: check Customize > App embeds and switch on the ones yo
 ## Your assets (Customize > Theme settings)
 | Item | Where |
 |---|---|
-| Logo | Brand > Logo. Upload the original file; it is scaled, never cropped. Until then the name shows as plain text. |
+| Logo | Brand > Logo. Preset to your current header logo file. It is scaled, never cropped. |
 | Art Dystopia | Upload your licensed `.woff2` in Content > Files, then enter its exact file name under Brand. Confirm the licence covers web use. Until then a system font stands in. |
 | Colors, body font, favicon | Theme settings |
 | Email, Instagram, TikTok, YouTube | Contact and social. Add an email only after you have confirmed it receives mail. |
@@ -78,8 +78,8 @@ customer accounts, contact email delivery, app blocks, digital delivery, hero vi
 real photos, product recommendations, search results), Safari, Firefox, real phones, Core Web Vitals.
 
 ## Limitations
-- Your current store and theme have not been inspected. SEO titles and URLs are store data and are left as they are,
-  but anything your current theme adds (custom sections, tracking snippets pasted into code) will not carry over.
+- Only your public storefront was read, not your admin or current theme code. SEO titles and URLs are store data and
+  are left as they are, but anything your current theme adds (custom sections, tracking snippets pasted into code) will not carry over.
 - No collection filtering sidebar or predictive search.
 - Selling plans (subscriptions) have no selector.
 - Only English theme text is included.

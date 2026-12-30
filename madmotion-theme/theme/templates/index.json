@@ -2,7 +2,10 @@
   "sections": {
     "hero": {
       "type": "hero",
-      "settings": {}
+      "settings": {
+        "image": "shopify://shop_images/DSC02196.jpg",
+        "overlay": 20
+      }
     },
     "work": {
       "type": "work-gallery",
@@ -99,7 +102,10 @@
     },
     "shop": {
       "type": "featured-shop",
-      "settings": {}
+      "settings": {
+        "collection": "mad-motion",
+        "spotlight": "digital-product"
+      }
     },
     "about": {
       "type": "about",

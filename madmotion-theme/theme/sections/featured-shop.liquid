@@ -7,19 +7,16 @@
 -%}
 <section class="section">
   <div class="wrap">
-    {%- assign shop_link = section.settings.collection.url | default: routes.all_products_collection_url -%}
+    {%- assign shop_link = routes.all_products_collection_url -%}
     {% render 'section-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, link: shop_link, link_label: section.settings.link_label %}
 
-    {%- if source.products.size > 0 -%}
-      <div class="product-grid">
-        {%- for product in source.products limit: section.settings.limit -%}
-          {% render 'product-card', product: product %}
-        {%- endfor -%}
-      </div>
-    {%- else -%}
-      <p class="muted">{{ 'collections.empty' | t }}</p>
-    {%- endif -%}
-
+    {%- liquid
+      assign duo = false
+      if spotlight != blank and source.products.size < 3
+        assign duo = true
+      endif
+    -%}
+    <div class="{% if duo %}shop-duo{% endif %}">
     {%- if spotlight != blank -%}
       <article class="spotlight" data-reveal>
         <a class="spotlight__media" href="{{ spotlight.url }}" tabindex="-1" aria-hidden="true">
@@ -32,12 +29,24 @@
         <div class="spotlight__body">
           <p class="eyebrow">{{ section.settings.spotlight_eyebrow }}</p>
           <h3 class="display">{{ spotlight.title }}</h3>
-          <p class="muted">{{ spotlight.description | strip_html | truncatewords: 30 }}</p>
+          <p class="muted">{{ spotlight.description | strip_html | truncatewords: 20 }}</p>
           {% render 'price', product: spotlight %}
           <a class="btn" href="{{ spotlight.url }}">{{ 'products.view' | t }}</a>
         </div>
       </article>
     {%- endif -%}
+    {%- if source.products.size > 0 -%}
+      <div class="product-grid">
+        {%- for product in source.products limit: section.settings.limit -%}
+          {%- if duo and product.handle == spotlight.handle -%}{%- continue -%}{%- endif -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="muted">{{ 'collections.empty' | t }}</p>
+    {%- endif -%}
+
+    </div>
   </div>
 </section>
 

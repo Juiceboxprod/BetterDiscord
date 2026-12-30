@@ -1,1 +1,24 @@
-{"type":"header","name":"Header","sections":{"header":{"type":"header","settings":{}}},"order":["header"]}
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "shop_collections": [
+          "mad-motion",
+          "clothing",
+          "accessories",
+          "digital-assets",
+          "3d-prints",
+          "prints-artwork",
+          "new-releases",
+          "limited-drops"
+        ]
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}
