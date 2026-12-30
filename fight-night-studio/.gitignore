@@ -1,0 +1,8 @@
+node_modules/
+dist/
+deliverables/
+e2e-output/
+# Studio-private assets (Mad Motion logo, Art Dystopia font). Never commit.
+private-brand/
+*.ttf
+*.otf

@@ -1,0 +1,38 @@
+{
+  "name": "fight-night-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Mad Motion — Fight Night Graphics Studio. Local-first wrestling event graphics.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/release.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "e2e": "node scripts/e2e.mjs",
+    "start": "node serve.mjs"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^6.0.1",
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource/cinzel": "^6.0.0",
+    "@fontsource/cormorant-garamond": "^6.0.1",
+    "@fontsource/inter": "^6.0.1",
+    "@fontsource/oswald": "^6.0.1",
+    "@fontsource/space-mono": "^6.0.1",
+    "fflate": "^0.8.4",
+    "mp4-muxer": "^5.2.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright": "^1.63.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}
