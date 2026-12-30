@@ -15,6 +15,14 @@ local dip = 0
 local dipVelocity = 0
 local roll = 0
 local slide = 0
+local kick = 0
+
+-- A short FOV kick for rewards.
+function CameraController.punch(amount: number)
+	if Settings.cameraMotion then
+		kick = math.min(14, kick + amount)
+	end
+end
 
 function CameraController.update(
 	dt: number,
@@ -55,7 +63,8 @@ function CameraController.update(
 		target += math.max(0, MAX_FOV - Settings.baseFov) * math.clamp((speed - 24) / 150, 0, 1)
 	end
 	fov += (target - fov) * (1 - math.exp(-5 * dt))
-	camera.MaxAxisFieldOfView = fov
+	kick *= math.exp(-7 * dt)
+	camera.MaxAxisFieldOfView = math.min(120, fov + kick)
 end
 
 return CameraController

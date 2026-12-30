@@ -32,7 +32,10 @@ local MovementController = {
 	wishDirection = Vector3.zero,
 	substeps = 0,
 	ready = false,
-	checkpoint = 1,
+	checkpoint = 2, -- start facing the ring line
+	teleports = 0,
+	-- Position before this frame's ticks, for swept pickup tests.
+	frameStart = Vector3.new(0, 200, 0),
 }
 
 local messageEvent = Instance.new("BindableEvent")
@@ -102,6 +105,8 @@ function MovementController.start(map: MapTypes.MapDefinition)
 		MovementController.state = MovementSim.newState(position)
 		MovementController.state.peakSpeed = peak
 		previousPosition = position
+		MovementController.frameStart = position
+		MovementController.teleports += 1
 		MovementController.renderPosition = position
 		stepOffset = 0
 		if yaw then
@@ -114,7 +119,7 @@ function MovementController.start(map: MapTypes.MapDefinition)
 	-- The server creates our session slightly after we join; ask until it answers.
 	task.spawn(function()
 		while not MovementController.ready do
-			MovementController.respawn(1)
+			MovementController.respawn(MovementController.checkpoint)
 			task.wait(1)
 		end
 	end)
@@ -174,6 +179,7 @@ function MovementController.update(dt: number, lookYaw: number, lookPitch: numbe
 	input.slideHeld = InputController.slideHeld
 	MovementController.wishDirection = MovementSim.wishDirection(input)
 
+	MovementController.frameStart = state.position
 	local steps, alpha = FixedStep.advance(stepper, dt, config.tickRate, config.maxSubsteps)
 	MovementController.substeps = steps
 	for i = 1, steps do

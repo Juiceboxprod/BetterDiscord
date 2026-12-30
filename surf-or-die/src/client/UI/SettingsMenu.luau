@@ -66,6 +66,15 @@ local rows: { Row } = {
 		end,
 	},
 	{
+		label = "Reduce flashes",
+		value = function()
+			return onOff(Settings.reduceFlashes)
+		end,
+		change = function()
+			Settings.reduceFlashes = not Settings.reduceFlashes
+		end,
+	},
+	{
 		label = "Auto bunny hop",
 		value = function()
 			return onOff(Settings.autoHop)

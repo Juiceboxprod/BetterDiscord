@@ -61,7 +61,7 @@ function Hud.start()
 	if UserInputService.KeyboardEnabled then
 		local hint = UiKit.label(
 			gui,
-			"WASD move · SPACE jump · SHIFT slide · F inspect · G flip · Q/E knife\nR checkpoint · T restart · 1-6 stations · M settings · B debug · V visuals · N tuning",
+			"WASD move · SPACE jump · SHIFT slide · CLICK slash · F inspect · G flip · Q/E knife · X skip\nR checkpoint · T restart · 1-6 stations · M settings · B debug · V visuals · N tuning",
 			17,
 			Palette.white
 		)

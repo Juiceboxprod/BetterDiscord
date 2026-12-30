@@ -7,6 +7,7 @@ local Settings = {
 	dynamicFov = true,
 	cameraMotion = true, -- landing dip and roll
 	speedLines = true,
+	reduceFlashes = false,
 	autoHop = true,
 	quality = 3, -- 1 low, 2 medium, 3 high
 }

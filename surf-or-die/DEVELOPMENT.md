@@ -1,8 +1,8 @@
 # Development log
 
-## Current phase: 1, movement prototype (awaiting Studio playtest)
+## Current phase: 1, movement prototype plus solo loop (awaiting Studio playtest)
 
-Phase 2 starts after the movement has been played in Studio and tuned.
+A playability pass was added before the playtest, at the owner's request. Phase 2 is next.
 
 ## Completed
 
@@ -13,12 +13,15 @@ Phase 2 starts after the movement has been played in Studio and tuned.
 - First-person camera with dynamic FOV, landing dip and surf lean.
 - Hand and knife viewmodel: 8 knives, 4 animation sets, equip, inspect, flip, slash, stab,
   sway, bob, airborne and surf poses, landing reaction, trails and particles.
-  Knives are all unlocked for testing. Attacks are visual only.
+  Attacks pop balloons; there is no player combat yet.
 - Speedometer, speed lines, quips, settings menu, touch and controller input.
 - Debug readout, 3D debug visuals, live tuning panel.
 - Movement test map with six stations and checkpoints.
 - Server spawn authority, movement speed validation, snapshot replication with interpolation.
-- 35+ headless tests.
+- Solo loop: style combos with banking and loss, 17 rings, 11 balloons, two timed courses.
+- Server-rolled Dopamine Boxes (free, cosmetic, odds shown) with card reveal and skip.
+- Title card, confetti, flashes (can be turned off), FOV kicks, pitch-climbing ring sounds.
+- 45 headless tests.
 
 ## Not verified (needs Roblox Studio)
 
@@ -44,6 +47,9 @@ Nothing has been run inside Roblox. Type checking and the headless tests cannot 
 9. Press B: state reads SURF on ramps, GROUND on floors, ticks are steady.
 10. Test > Start with 2 players: the other avatar moves smoothly.
 11. Device emulator (phone): stick, look drag and buttons work and fit on screen.
+12. Spawn, press DROP IN, hold W: a box opens within two seconds and does not stop you.
+13. Ride station 2: rings chime upward, the race timer runs, a time shows at the pink gate.
+14. Slice a balloon; spin 360 in a launch; fall with a combo running and see it lost.
 
 Report anything that feels wrong with the station number and what you were pressing.
 
@@ -57,7 +63,11 @@ Report anything that feels wrong with the station number and what you were press
   Phase 2 collapsing sections will need an update path.
 - Players do not collide with each other.
 - Sliding does not lower the hitbox, only the camera.
-- Settings and records are not saved (Phase 4).
+- Settings, records, score and knife collection are not saved (Phase 4).
+- Score and race times are computed on the client, so they must be server-checked before any
+  leaderboard or reward uses them.
+- Box reach is checked against the server's slightly delayed position (70 stud tolerance).
+- Rings and boxes are placed on simulated paths; real riders may need them moved.
 - Other players show as default avatars without stepped animation (Phase 3).
 
 ## Architectural decisions

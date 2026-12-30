@@ -176,12 +176,80 @@ aFrame("Drop", Vector3.new(360, 220, -177), 0, 28, 55, 36, 420)
 floor("DropCatch", 360, 40, -520, 160, 240, "black")
 add("ThinWall", Vector3.new(160, 60, 0.5), Vector3.new(360, 70, -638), "yellow")
 
+local V = Vector3.new
+local pickups: { MapTypes.Pickup } = {}
+
+local function addPickup(pickup: MapTypes.Pickup)
+	table.insert(pickups, pickup)
+end
+
+local function place(kind: "ring" | "balloon" | "crate", radius: number, positions: { Vector3 })
+	for _, position in positions do
+		addPickup({ kind = kind, position = position, radius = radius })
+	end
+end
+
+local function course(name: string, start: Vector3, startRadius: number, finish: Vector3, finishRadius: number)
+	addPickup({ kind = "start", position = start, radius = startRadius, course = name })
+	addPickup({ kind = "finish", position = finish, radius = finishRadius, course = name })
+end
+
+-- Ring lines follow paths recorded from simulated riders.
+place("ring", 9, {
+	-- Chill route, then the launch flight home.
+	V(10, 89, -84),
+	V(9, 84, -127),
+	V(9, 76, -183),
+	V(9, 67, -253),
+	V(11, 33, -350),
+	V(13, 21, -405),
+	V(13, 14, -460),
+	V(11, 4, -520),
+	V(0, 116, -529),
+	V(0, 170, -436),
+	V(0, 198, -343),
+	-- Slide hill.
+	V(0, 155, 174),
+	V(0, 138, 218),
+	V(0, 113, 278),
+	-- Speed drop.
+	V(370, 263, -73),
+	V(370, 208, -181),
+	V(369, 129, -330),
+})
+place("balloon", 3, {
+	-- Just ahead of the spawn point.
+	V(-6, 103, -44),
+	V(20, 103, -43),
+	V(17, 103, -30),
+	V(4, 94, -105),
+	V(4, 80, -215),
+	V(-6, 103, 330),
+	V(6, 103, 355),
+	V(-5, 103, 380),
+	V(345, 43, -520),
+	V(375, 43, -560),
+	V(360, 43, -600),
+})
+-- The first box sits right in the path from the spawn point.
+place("crate", 5, {
+	V(8, 103, -46),
+	V(0, -17, -640),
+	V(0, 103, 395),
+	V(380, 43, -500),
+	V(-200, 95, -300),
+	V(208, 49, -230),
+})
+course("CHILL RUN", V(8, 101, -55), 12, V(0, -12, -570), 34)
+course("THE DROP", V(360, 320, 4), 14, V(360, 48, -480), 70)
+
 local MovementTestMap: MapDefinition = {
 	name = "MOVEMENT LAB",
 	killY = -80,
 	parts = parts,
 	checkpoints = checkpoints,
 	labels = labels,
+	pickups = pickups,
 }
 
 return MovementTestMap

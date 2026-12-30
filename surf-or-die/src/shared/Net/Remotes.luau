@@ -9,6 +9,8 @@ local definitions: { [string]: string } = {
 	Snapshot = "UnreliableRemoteEvent", -- server -> client: server time, { {userId, position, yaw} }
 	RequestRespawn = "RemoteEvent", -- client -> server: checkpoint index
 	Teleport = "RemoteEvent", -- server -> client: epoch, position, yaw in degrees or nil
+	RequestCrate = "RemoteEvent", -- client -> server: pickup index
+	CrateResult = "RemoteEvent", -- server -> client: pickup index, rarity index, knife id, is new
 }
 
 local Remotes = {}

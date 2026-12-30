@@ -45,6 +45,15 @@ local function setupCharacter(player: Player, character: Model)
 	end
 end
 
+-- Where the server last accepted this player, or nil before their first spawn.
+function MovementService.positionOf(player: Player): Vector3?
+	local session = sessions[player]
+	if session and session.epoch > 0 then
+		return session.record.position
+	end
+	return nil
+end
+
 function MovementService.start(definition: MapTypes.MapDefinition)
 	local moveState = Remotes.unreliable("MoveState")
 	local snapshot = Remotes.unreliable("Snapshot")

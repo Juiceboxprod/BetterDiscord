@@ -121,6 +121,7 @@ function TouchControls.start()
 			{ "SLASH", "light", UDim2.new(1, -210, 1, -200), Palette.pink },
 			{ "STAB", "heavy", UDim2.new(1, -90, 1, -270), Palette.pink },
 			{ "LOOK", "inspect", UDim2.new(1, -200, 1, -300), Palette.white },
+			{ "SKIP", "skip", UDim2.new(1, -220, 0, 130), Palette.yellow },
 			{ "KNIFE", "nextKnife", UDim2.new(1, -60, 0, 130), Palette.white },
 			{ "RESET", "respawn", UDim2.new(1, -140, 0, 130), Palette.white },
 			{ "MENU", "menu", UDim2.new(1, -60, 0, 50), Palette.purple },

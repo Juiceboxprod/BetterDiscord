@@ -26,12 +26,21 @@ export type Checkpoint = {
 
 export type Label = { text: string, position: Vector3 }
 
+-- Things to fly through, pop or open. Rings and balloons are local; crates are rolled by the server.
+export type Pickup = {
+	kind: "ring" | "balloon" | "crate" | "start" | "finish",
+	position: Vector3,
+	radius: number,
+	course: string?,
+}
+
 export type MapDefinition = {
 	name: string,
 	killY: number,
 	parts: { PartSpec },
 	checkpoints: { Checkpoint },
 	labels: { Label },
+	pickups: { Pickup },
 }
 
 return nil
