@@ -36,6 +36,16 @@ def _save(rows):
     tmp.replace(_file())
 
 
+def add(trade):
+    with LOCK:
+        _save(trades() + [trade])
+
+
+def replace(trade):
+    with LOCK:
+        _save([trade if t["id"] == trade["id"] else t for t in trades()])
+
+
 def open_trade(coin):
     return next((t for t in trades() if t["coin"] == coin and t["closed"] is None), None)
 

@@ -1,8 +1,8 @@
 # Motion Quant Lab
 
 A local Mac app that watches BTC and ETH, shouts BUY / SELL (with bings), shows HOLD / WAIT, and keeps a
-journal of the **real** trades you place yourself in your own exchange app. It never connects to an
-account and never places orders.
+journal of **real** trades. Connected to Alpaca, it can buy and sell with one button or automatically.
+You can also just log trades you placed elsewhere.
 
 This is a new build from a written brief. It is not a continuation of the earlier "V6" code.
 
@@ -19,6 +19,30 @@ Privacy & Security > Open Anyway, or use step 3. No packages to install and no A
 If you see a certificate error and installed Python from python.org, run "Install Certificates.command"
 in your Python folder under Applications.
 
+## Connect Alpaca (real orders)
+1. Open an account at alpaca.markets, turn on crypto trading and add money. Check that Alpaca offers
+   crypto where you live.
+2. Create API keys in the Alpaca dashboard. Never paste them into a chat or put them in this folder.
+3. In Terminal, in this folder, run `python3 connect.py` and paste the keys when asked (they stay hidden).
+4. Run `python3 app.py`. The panel reads **REAL MONEY** with your cash.
+
+Keys are saved in `~/.motion-quant-lab/alpaca.json`, readable only by your user. Remove them with
+`python3 connect.py --remove` and delete the key in Alpaca. For a rehearsal without money, use practice
+keys with `python3 connect.py --paper`.
+
+**First time: buy the $10 minimum, check it in Alpaca, check the stop order is there, then sell.** This
+code has never run against the real Alpaca service.
+
+- **BUY NOW / SELL NOW** send a market order immediately.
+- Each buy leaves a stop-limit sell order at Alpaca, which works with your Mac off. In a fast drop the
+  price can jump past it and it may not fill.
+- **Auto trade** is off every time the app starts. When on, it buys your chosen amount per coin on BUY
+  and sells on SELL, without asking. It runs only while the Terminal window is open and the Mac is awake.
+  At most one automatic buy per coin per daily signal. Turning it off leaves stop orders in place.
+- It sells only what it bought, not other coins you hold there.
+- Profit figures for Alpaca trades estimate the sell fee at 0.25%. Alpaca's statements are the record.
+- Signals come from Coinbase prices and orders fill at Alpaca, so prices differ slightly.
+
 ## Using it
 | Signal | Meaning |
 |---|---|
@@ -27,7 +51,7 @@ in your Python folder under Applications.
 | HOLD | The rule is still on |
 | WAIT | The rule is off, or the data is missing or old |
 
-- Trade in your exchange app, then log the price, amount and fee here.
+- Without Alpaca: trade in your exchange app, then log the price, amount and fee here.
 - Signals change at most once a day. The live price is checked about every 15 seconds for your stop.
 - **The app must be open and the Mac awake to alert you.** For protection while away, set a real stop
   order at your exchange.
@@ -55,8 +79,11 @@ open. It is the only truly unseen evidence. Review it after several months.
     python3 research/fetch_data.py       # download the data again, with checksum checks
 
 ## Test status
-- 13 automated tests pass (Linux, Python 3.13): no look-ahead, next-open fills, stale data, stop alerts,
-  sizing, journal math, request protection, forward log.
+- 22 automated tests pass (Linux, Python 3.13): no look-ahead, next-open fills, stale data, stop alerts,
+  sizing, journal math, request protection, forward log, and orders against a **simulated** Alpaca (stop
+  placement, lost replies, no double orders, auto mode).
+- Buy, sell and the auto switch clicked through in Chromium against the simulated Alpaca.
+- **Never run against the real Alpaca service** (no keys, and it was not reachable from the build machine).
 - Browser run in Chromium with **synthetic** prices: BUY, log buy, log sell, scoreboard, coin switch,
   narrow screen, no console errors.
 - Live Coinbase check on 30 December 2026: BTC and ETH loaded (599 daily candles each, no gaps, prices

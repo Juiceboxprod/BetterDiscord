@@ -95,7 +95,7 @@ function render() {
   $("age").textContent = s.price == null ? "no live price" : `${s.coin} · ${s.source} · ${Math.max(0, s.quote_age)}s ago`;
   $("why").replaceChildren(...sig.why.map(w => el("li", w)));
   if (s.rule !== $("rule").value) $("why").append(el("li", `Judged by the ${s.rule} rule you bought with.`, "dim"));
-  renderForm(); drawChart(); renderScore();
+  renderForm(); renderLive(); drawChart(); renderScore();
   $("foot").textContent = `Forward log: ${s.forward_days} coin-days recorded live. Signals use closed daily candles, so they change at most once a day; your stop is checked against the live price while this app is open.`;
 }
 
@@ -140,6 +140,59 @@ $("form").addEventListener("submit", async e => {
     await refresh();
   } finally { $("submit").disabled = false; }
 });
+
+/* ---------- real orders through Alpaca ---------- */
+let busy = false, liveError = "", known = null;
+async function post(path, body) {
+  const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json", "X-MQL": "1"}, body: JSON.stringify(body)});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error);
+  return j;
+}
+function renderLive() {
+  const a = state.account, t = state.trade;
+  $("live").hidden = !a.connected; $("connectHint").hidden = a.connected;
+  $("manual").hidden = a.connected && (!t || (t.broker && !liveError.includes("by hand")));
+  celebrate(state.trades);
+  if (!a.connected) return;
+  $("liveTitle").textContent = `Alpaca ${a.paper ? "PRACTICE" : "REAL MONEY"} · cash ${money(a.cash)}`;
+  if (!$("dollars").value && document.activeElement !== $("dollars")) $("dollars").value = a.dollars || "";
+  $("order").textContent = t ? `SELL ${coin} NOW` : `BUY ${coin} NOW`;
+  $("order").classList.toggle("sell", !!t);
+  $("order").disabled = busy || (t ? !t.broker : state.signal.stale);
+  $("auto").textContent = `🤖 Auto trade: ${a.auto ? "ON (" + a.auto_rule + ")" : "OFF"}`;
+  $("auto").classList.toggle("on", a.auto);
+  const stop = t && t.broker ? (t.stop_cid ? `Stop order at ${money(t.stop)} is at Alpaca.` : `No stop order at Alpaca! ${t.stop_error || ""}`) : "";
+  $("liveNote").textContent = [liveError, a.error, a.note, stop].filter(Boolean).join(" ");
+}
+/* Ring for trades made while watching, including automatic ones. */
+function celebrate(trades) {
+  const now = new Map(trades.filter(t => t.broker).map(t => [t.id, t]));
+  if (known && !$("start").hidden) return;
+  if (known) for (const [id, t] of now) {
+    const old = known.get(id);
+    if (!old || (!old.closed && t.closed)) {
+      if (!t.closed || t.pnl > 0) { sounds.yay(); confetti(); } else sounds.logged();
+    }
+  }
+  known = now;
+}
+$("order").onclick = async () => {
+  busy = true; liveError = ""; $("order").disabled = true;
+  try {
+    await post("/api/order", {coin, rule: $("rule").value, side: state.trade ? "sell" : "buy", dollars: $("dollars").value});
+  } catch (e) { liveError = e.message; }
+  busy = false;
+  await refresh();
+};
+$("auto").onclick = async () => {
+  const on = !state.account.auto, rule = $("rule").value, dollars = $("dollars").value;
+  if (on && !confirm(`Auto trade REAL orders with the ${rule} rule?\n\nUp to $${dollars || 0} per coin, without asking again. ` +
+      `If it says BUY now, it buys right away. This rule failed testing and you can lose money.`)) return;
+  liveError = "";
+  try { await post("/api/auto", {on, rule, dollars}); } catch (e) { liveError = e.message; }
+  await refresh();
+};
 
 /* ---------- scoreboard ---------- */
 function renderScore() {
