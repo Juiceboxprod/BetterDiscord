@@ -59,4 +59,6 @@ open. It is the only truly unseen evidence. Review it after several months.
   sizing, journal math, request protection, forward log.
 - Browser run in Chromium with **synthetic** prices: BUY, log buy, log sell, scoreboard, coin switch,
   narrow screen, no console errors.
-- **Not tested:** on a Mac, in Safari, against the live Coinbase service, or how the sounds actually sound.
+- Live Coinbase check on 30 December 2026: BTC and ETH loaded (599 daily candles each, no gaps, prices
+  seconds old) and the screen ran in Chromium with no errors.
+- **Not tested:** on a Mac, in Safari, or how the sounds actually sound.
