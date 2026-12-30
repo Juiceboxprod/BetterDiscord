@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion Quant Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="start"><div><h1>🎰 Motion Quant Lab</h1>
+  <p>Real trades, placed by you in your own exchange app. This screen watches, pings and keeps score.</p>
+  <p class="dim">The signals are unproven guesses. None passed testing, and you can lose your money.</p>
+  <button id="go" class="big">Let's play</button></div></div>
+
+<header>
+  <b>🎰 Motion Quant Lab</b>
+  <nav id="coins"><button data-coin="BTC" class="on">Bitcoin</button><button data-coin="ETH">Ethereum</button></nav>
+  <select id="rule" aria-label="Signal rule">
+    <option value="trend">Trend (200-day average)</option>
+    <option value="breakout">Breakout</option>
+    <option value="dip">Dip buyer</option>
+    <option value="momentum">Momentum (90 days)</option>
+  </select>
+  <button id="sound">🔊 Sound on</button>
+  <button id="test">Test bings</button>
+</header>
+
+<main>
+  <section id="hero" class="card WAIT">
+    <div class="price"><span id="price">—</span><small id="age"></small></div>
+    <div id="signal" aria-live="assertive">WAIT</div>
+    <ul id="why"></ul>
+    <div id="proof">⚠️ Unproven rule: it failed the profitability tests.</div>
+  </section>
+
+  <section class="card">
+    <h2 id="formTitle">I bought (real money)</h2>
+    <div class="row">
+      <label>Money you can trade ($)<input id="bankroll" type="number" min="0" step="any"></label>
+      <label>Most to lose per trade (%)<input id="risk" type="number" min="0.1" max="100" step="any"></label>
+    </div>
+    <p id="suggest" class="dim"></p>
+    <form id="form">
+      <div class="row">
+        <label><span id="priceLabel">Price you paid</span><input id="fPrice" type="number" step="any" required></label>
+        <label class="buyOnly">Dollars spent, before fee<input id="fDollars" type="number" step="any"></label>
+        <label>Fee ($)<input id="fFee" type="number" step="any" min="0" required></label>
+        <label class="buyOnly">Sell if price falls to<input id="fStop" type="number" step="any"></label>
+      </div>
+      <button class="big" id="submit">Log my buy 🎉</button>
+      <span id="error" role="alert"></span>
+    </form>
+  </section>
+
+  <section class="card wide">
+    <h2>Last 180 days <small class="dim">▲ rule bought · ▼ rule sold (next day's open, costs not shown)</small></h2>
+    <canvas id="chart" height="260"></canvas>
+    <p id="tip" class="dim">Move over the chart to see a day.</p>
+  </section>
+
+  <section class="card wide">
+    <h2>Your scoreboard</h2>
+    <div id="stats"></div>
+    <div id="cards"></div>
+  </section>
+
+  <section class="card wide">
+    <h2>Does it work? <small class="dim">Jan 2023 to Nov 2026, after costs</small></h2>
+    <div id="evidence"></div>
+  </section>
+</main>
+<footer id="foot"></footer>
+<script src="app.js"></script>
+</body>
+</html>

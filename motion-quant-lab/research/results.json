@@ -1,0 +1,461 @@
+{
+ "qualified": [],
+ "rules": {
+  "trend": {
+   "BTC": {
+    "development": {
+     "rule": {
+      "net_return": 0.9505708396788495,
+      "sharpe": 0.520922657907287,
+      "max_drawdown": 0.6666616621313126,
+      "trades": 16,
+      "win_rate": 0.125,
+      "exposure": 0.4058050383351588,
+      "stress_net_return": 0.7714534426617006,
+      "excess_lower": -0.0010849156359059788
+     },
+     "hold": {
+      "net_return": 0.19407666536446366,
+      "sharpe": 0.4295664668952236,
+      "max_drawdown": 0.8118477145881706,
+      "trades": 1,
+      "win_rate": 1.0
+     },
+     "checks": {
+      "profit after costs": true,
+      "Sharpe beats holding by 0.20": false,
+      "smaller drawdown than holding": true,
+      "at least 20 trades": false,
+      "edge is statistically clear": false
+     },
+     "passes": false
+    },
+    "holdout": {
+     "rule": {
+      "net_return": 1.6283439612748767,
+      "sharpe": 0.8457050977366185,
+      "max_drawdown": 0.3424341571574867,
+      "trades": 17,
+      "win_rate": 0.35294117647058826,
+      "exposure": 0.6566433566433566,
+      "stress_net_return": 1.3726611289577377,
+      "excess_lower": -0.0006714207071065153
+     },
+     "hold": {
+      "net_return": 2.567856175982372,
+      "sharpe": 0.9326889589533901,
+      "max_drawdown": 0.5297176591351063,
+      "trades": 1,
+      "win_rate": 1.0
+     },
+     "checks": {
+      "profit after costs": true,
+      "Sharpe beats holding by 0.20": false,
+      "smaller drawdown than holding": true,
+      "at least 20 trades": false,
+      "edge is statistically clear": false
+     },
+     "passes": false
+    }
+   },
+   "ETH": {
+    "development": {
+     "rule": {
+      "net_return": 2.8020404017989824,
+      "sharpe": 0.7471146250971132,
+      "max_drawdown": 0.7505059311010495,
+      "trades": 15,
+      "win_rate": 0.2,
+      "exposure": 0.4611171960569551,
+      "stress_net_return": 2.4737554557154997,
+      "excess_lower": -0.0010496589732453517
+     },
+     "hold": {
+      "net_return": 0.6155431831397267,
+      "sharpe": 0.5972581999429318,
+      "max_drawdown": 0.9396550481981527,
+      "trades": 1,
+      "win_rate": 1.0
+     },
+     "checks": {
+      "profit after costs": true,
+      "Sharpe beats holding by 0.20": false,
+      "smaller drawdown than holding": true,
+      "at least 20 trades": false,
+      "edge is statistically clear": false
+     },
+     "passes": false
+    },
+    "holdout": {
+     "rule": {
+      "net_return": 0.8456808794093489,
+      "sharpe": 0.5733180033088877,
+      "max_drawdown": 0.4386690518581188,
+      "trades": 13,
+      "win_rate": 0.3076923076923077,
+      "exposure": 0.5496503496503496,
+      "stress_net_return": 0.7067429812310817,
+      "excess_lower": -0.000752020429611568
+     },
+     "hold": {
+      "net_return": 0.3785221033405066,
+      "sharpe": 0.44088553945953196,
+      "max_drawdown": 0.6755345017766713,
+      "trades": 1,
+      "win_rate": 1.0
+     },
+     "checks": {
+      "profit after costs": true,
+      "Sharpe beats holding by 0.20": false,
+      "smaller drawdown than holding": true,
+      "at least 20 trades": false,
+      "edge is statistically clear": false
+     },
+     "passes": false
+    }
+   }
+  },
+  "breakout": {
+   "BTC": {
+    "development": {
+     "rule": {
+      "net_return": 4.135516903401118,
+      "sharpe": 0.9460858459336524,
+      "max_drawdown": 0.5628748231844656,
+      "trades": 20,
+      "win_rate": 0.45,
+      "exposure": 0.42661555312157723,
+      "stress_net_return": 3.552963641217577,
+      "excess_lower": -0.00027837003500817996
+     },
+     "hold": {
+      "net_return": 0.19407666536446366,
+      "sharpe": 0.4295664668952236,
+      "max_drawdown": 0.8118477145881706,
+      "trades": 1,
+      "win_rate": 1.0
+     },
+     "checks": {
+      "profit after costs": true,
+      "Sharpe beats holding by 0.20": true,
+      "smaller drawdown than holding": true,
+      "at least 20 trades": true,
+      "edge is statistically clear": false
+     },
+     "passes": false
+    },
+    "holdout": {
+     "rule": {
+      "net_return": 0.9401568633343502,
+      "sharpe": 0.7055131333214381,
+      "max_drawdown": 0.40818121491551107,
+      "trades": 22,
+      "win_rate": 0.45454545454545453,
+      "exposure": 0.48391608391608393,
+      "stress_net_return": 0.6994870728725089,
+      "excess_lower": -0.000841440922545005
+     },
+     "hold": {
+      "net_return": 2.567856175982372,
+      "sharpe": 0.9326889589533901,
+      "max_drawdown": 0.5297176591351063,
+      "trades": 1,
+      "win_rate": 1.0
+     },
+     "checks": {
+      "profit after costs": true,
+      "Sharpe beats holding by 0.20": false,
+      "smaller drawdown than holding": true,
+      "at least 20 trades": true,
+      "edge is statistically clear": false
+     },
+     "passes": false
+    }
+   },
+   "ETH": {
+    "development": {
+     "rule": {
+      "net_return": 7.825265538550157,
+      "sharpe": 1.0208851431164112,
+      "max_drawdown": 0.6114479554236454,
+      "trades": 22,
+      "win_rate": 0.45454545454545453,
+      "exposure": 0.38663745892661555,
+      "stress_net_return": 6.730521681456784,
+      "excess_lower": -0.0003089190645108772
+     },
+     "hold": {
+      "net_return": 0.6155431831397267,
+      "sharpe": 0.5972581999429318,
+      "max_drawdown": 0.9396550481981527,
+      "trades": 1,
+      "win_rate": 1.0
+     },
+     "checks": {
+      "profit after costs": true,
+      "Sharpe beats holding by 0.20": true,
+      "smaller drawdown than holding": true,
+      "at least 20 trades": true,
+      "edge is statistically clear": false
+     },
+     "passes": false
+    },
+    "holdout": {
+     "rule": {
+      "net_return": -0.39696990051122516,
+      "sharpe": -0.171060111738128,
+      "max_drawdown": 0.6737392484616076,
+      "trades": 24,
+      "win_rate": 0.375,
+      "exposure": 0.3839160839160839,
+      "stress_net_return": -0.4780955343330826,
+      "excess_lower": -0.001596537987265532
+     },
+     "hold": {
+      "net_return": 0.3785221033405066,
+      "sharpe": 0.44088553945953196,
+      "max_drawdown": 0.6755345017766713,
+      "trades": 1,
+      "win_rate": 1.0
+     },
+     "checks": {
+      "profit after costs": false,
+      "Sharpe beats holding by 0.20": false,
+      "smaller drawdown than holding": true,
+      "at least 20 trades": true,
+      "edge is statistically clear": false
+     },
+     "passes": false
+    }
+   }
+  },
+  "dip": {
+   "BTC": {
+    "development": {
+     "rule": {
+      "net_return": -0.31751894732785935,
+      "sharpe": -0.10559587120186412,
+      "max_drawdown": 0.4885177938781786,
+      "trades": 80,
+      "win_rate": 0.575,
+      "exposure": 0.14348302300109528,
+      "stress_net_return": -0.5783708048857719,
+      "excess_lower": -0.000973602618320476
+     },
+     "hold": {
+      "net_return": 0.19407666536446366,
+      "sharpe": 0.4295664668952236,
+      "max_drawdown": 0.8118477145881706,
+      "trades": 1,
+      "win_rate": 1.0
+     },
+     "checks": {
+      "profit after costs": false,
+      "Sharpe beats holding by 0.20": false,
+      "smaller drawdown than holding": true,
+      "at least 20 trades": true,
+      "edge is statistically clear": false
+     },
+     "passes": false
+    },
+    "holdout": {
+     "rule": {
+      "net_return": -0.5044601279911285,
+      "sharpe": -0.6390527808925823,
+      "max_drawdown": 0.5274280544111202,
+      "trades": 111,
+      "win_rate": 0.46846846846846846,
+      "exposure": 0.26783216783216784,
+      "stress_net_return": -0.7459792403100007,
+      "excess_lower": -0.0012974383434577
+     },
+     "hold": {
+      "net_return": 2.567856175982372,
+      "sharpe": 0.9326889589533901,
+      "max_drawdown": 0.5297176591351063,
+      "trades": 1,
+      "win_rate": 1.0
+     },
+     "checks": {
+      "profit after costs": false,
+      "Sharpe beats holding by 0.20": false,
+      "smaller drawdown than holding": true,
+      "at least 20 trades": true,
+      "edge is statistically clear": false
+     },
+     "passes": false
+    }
+   },
+   "ETH": {
+    "development": {
+     "rule": {
+      "net_return": -0.3962218684392774,
+      "sharpe": 0.06845822870574482,
+      "max_drawdown": 0.728854237596172,
+      "trades": 92,
+      "win_rate": 0.5978260869565217,
+      "exposure": 0.17031763417305587,
+      "stress_net_return": -0.6529888199792188,
+      "excess_lower": -0.0011865299544712804
+     },
+     "hold": {
+      "net_return": 0.6155431831397267,
+      "sharpe": 0.5972581999429318,
+      "max_drawdown": 0.9396550481981527,
+      "trades": 1,
+      "win_rate": 1.0
+     },
+     "checks": {
+      "profit after costs": false,
+      "Sharpe beats holding by 0.20": false,
+      "smaller drawdown than holding": true,
+      "at least 20 trades": true,
+      "edge is statistically clear": false
+     },
+     "passes": false
+    },
+    "holdout": {
+     "rule": {
+      "net_return": -0.4598440833669769,
+      "sharpe": -0.3896072466307409,
+      "max_drawdown": 0.5696057795521732,
+      "trades": 91,
+      "win_rate": 0.5054945054945055,
+      "exposure": 0.22797202797202798,
+      "stress_net_return": -0.6876800513469039,
+      "excess_lower": -0.0012560834022731183
+     },
+     "hold": {
+      "net_return": 0.3785221033405066,
+      "sharpe": 0.44088553945953196,
+      "max_drawdown": 0.6755345017766713,
+      "trades": 1,
+      "win_rate": 1.0
+     },
+     "checks": {
+      "profit after costs": false,
+      "Sharpe beats holding by 0.20": false,
+      "smaller drawdown than holding": true,
+      "at least 20 trades": true,
+      "edge is statistically clear": false
+     },
+     "passes": false
+    }
+   }
+  },
+  "momentum": {
+   "BTC": {
+    "development": {
+     "rule": {
+      "net_return": 1.0900331235672929,
+      "sharpe": 0.5560630281826601,
+      "max_drawdown": 0.6819268642187137,
+      "trades": 32,
+      "win_rate": 0.1875,
+      "exposure": 0.4403066812705367,
+      "stress_net_return": 0.723809221474641,
+      "excess_lower": -0.0009183061449315921
+     },
+     "hold": {
+      "net_return": 0.19407666536446366,
+      "sharpe": 0.4295664668952236,
+      "max_drawdown": 0.8118477145881706,
+      "trades": 1,
+      "win_rate": 1.0
+     },
+     "checks": {
+      "profit after costs": true,
+      "Sharpe beats holding by 0.20": false,
+      "smaller drawdown than holding": true,
+      "at least 20 trades": true,
+      "edge is statistically clear": false
+     },
+     "passes": false
+    },
+    "holdout": {
+     "rule": {
+      "net_return": 1.0786731017179743,
+      "sharpe": 0.7001536749556398,
+      "max_drawdown": 0.39993692043257634,
+      "trades": 25,
+      "win_rate": 0.28,
+      "exposure": 0.6244755244755245,
+      "stress_net_return": 0.7882314151848471,
+      "excess_lower": -0.0007655495094651742
+     },
+     "hold": {
+      "net_return": 2.567856175982372,
+      "sharpe": 0.9326889589533901,
+      "max_drawdown": 0.5297176591351063,
+      "trades": 1,
+      "win_rate": 1.0
+     },
+     "checks": {
+      "profit after costs": true,
+      "Sharpe beats holding by 0.20": false,
+      "smaller drawdown than holding": true,
+      "at least 20 trades": true,
+      "edge is statistically clear": false
+     },
+     "passes": false
+    }
+   },
+   "ETH": {
+    "development": {
+     "rule": {
+      "net_return": 0.6546402522434744,
+      "sharpe": 0.5023378313245521,
+      "max_drawdown": 0.7916659177287614,
+      "trades": 29,
+      "win_rate": 0.27586206896551724,
+      "exposure": 0.4835706462212486,
+      "stress_net_return": 0.38957858622220853,
+      "excess_lower": -0.0016566623775328482
+     },
+     "hold": {
+      "net_return": 0.6155431831397267,
+      "sharpe": 0.5972581999429318,
+      "max_drawdown": 0.9396550481981527,
+      "trades": 1,
+      "win_rate": 1.0
+     },
+     "checks": {
+      "profit after costs": true,
+      "Sharpe beats holding by 0.20": false,
+      "smaller drawdown than holding": true,
+      "at least 20 trades": true,
+      "edge is statistically clear": false
+     },
+     "passes": false
+    },
+    "holdout": {
+     "rule": {
+      "net_return": 0.2837187792785174,
+      "sharpe": 0.3651334586474359,
+      "max_drawdown": 0.5563372316722908,
+      "trades": 26,
+      "win_rate": 0.2692307692307692,
+      "exposure": 0.558041958041958,
+      "stress_net_return": 0.09772339303100486,
+      "excess_lower": -0.000974910378152798
+     },
+     "hold": {
+      "net_return": 0.3785221033405066,
+      "sharpe": 0.44088553945953196,
+      "max_drawdown": 0.6755345017766713,
+      "trades": 1,
+      "win_rate": 1.0
+     },
+     "checks": {
+      "profit after costs": true,
+      "Sharpe beats holding by 0.20": false,
+      "smaller drawdown than holding": true,
+      "at least 20 trades": true,
+      "edge is statistically clear": false
+     },
+     "passes": false
+    }
+   }
+  }
+ }
+}
