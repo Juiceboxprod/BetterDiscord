@@ -1,0 +1,47 @@
+{
+  "name": "SurfOrDie",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" }
+    },
+    "ServerScriptService": {
+      "Server": { "$path": "src/server" }
+    },
+    "ServerStorage": {
+      "ServerConfig": { "$path": "src/serverstorage" }
+    },
+    "StarterPlayer": {
+      "$properties": {
+        "DevComputerMovementMode": "Scriptable",
+        "DevTouchMovementMode": "Scriptable",
+        "EnableMouseLockOption": false
+      },
+      "StarterPlayerScripts": {
+        "Client": { "$path": "src/client" }
+      },
+      "StarterCharacterScripts": {
+        "LocalCharacterSetup": { "$path": "src/character/LocalCharacterSetup.client.luau" }
+      }
+    },
+    "StarterGui": {
+      "$properties": {
+        "ScreenOrientation": "LandscapeSensor"
+      }
+    },
+    "Workspace": {
+      "$properties": {
+        "StreamingEnabled": false,
+        "FallenPartsDestroyHeight": -2000
+      }
+    },
+    "Lighting": {
+      "$properties": {
+        "Ambient": [0.45, 0.4, 0.6],
+        "Brightness": 2,
+        "GlobalShadows": false,
+        "ClockTime": 14
+      }
+    }
+  }
+}
