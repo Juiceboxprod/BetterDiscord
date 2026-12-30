@@ -1,0 +1,9 @@
+<label>{{ 'account.first_name' | t }}<input type="text" name="address[first_name]" value="{{ form.first_name }}"></label>
+<label>{{ 'account.last_name' | t }}<input type="text" name="address[last_name]" value="{{ form.last_name }}"></label>
+<label>{{ 'account.address' | t }}<input type="text" name="address[address1]" value="{{ form.address1 }}"></label>
+<label>{{ 'account.address2' | t }}<input type="text" name="address[address2]" value="{{ form.address2 }}"></label>
+<label>{{ 'account.city' | t }}<input type="text" name="address[city]" value="{{ form.city }}"></label>
+<label>{{ 'account.country' | t }}<input type="text" name="address[country]" value="{{ form.country }}" autocomplete="country-name"></label>
+<label>{{ 'account.province' | t }}<input type="text" name="address[province]" value="{{ form.province }}"></label>
+<label>{{ 'account.zip' | t }}<input type="text" name="address[zip]" value="{{ form.zip }}"></label>
+<button class="btn" type="submit">{{ 'account.save' | t }}</button>

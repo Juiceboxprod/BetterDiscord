@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "intro": {
+      "type": "page-intro",
+      "settings": {
+        "eyebrow": "Louisville, KY \u00b7 Est. 2018"
+      }
+    },
+    "cta": {
+      "type": "final-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "intro",
+    "cta"
+  ]
+}

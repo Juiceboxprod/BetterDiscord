@@ -1,0 +1,21 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ shop.name }}</title>
+  {% render 'theme-styles' %}
+  {{ content_for_header }}
+</head>
+<body>
+  <main class="section cta"><div class="wrap wrap--narrow">
+    <h1 class="display">{{ shop.name }}</h1>
+    <p>{{ gift_card.balance | money }}</p>
+    <p><strong>{{ gift_card.code | format_code }}</strong></p>
+    {%- if gift_card.expired -%}<p>{{ 'account.expired' | t }}</p>{%- endif -%}
+    {%- if gift_card.pass_url -%}<p><a href="{{ gift_card.pass_url }}">Apple Wallet</a></p>{%- endif -%}
+    <p><a class="btn" href="{{ shop.url }}">{{ 'cart.continue' | t }}</a></p>
+  </div></main>
+</body>
+</html>

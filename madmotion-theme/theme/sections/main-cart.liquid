@@ -1,0 +1,22 @@
+<div class="section">
+  <div class="wrap wrap--narrow">
+    <header class="page-head"><h1 class="display">{{ 'general.cart' | t }}</h1></header>
+    {%- if cart.item_count == 0 -%}
+      <p class="muted">{{ 'cart.empty' | t }}</p>
+      <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post">
+        {% render 'cart-lines' %}
+        {%- if section.settings.show_note -%}
+          <label class="cart-note">{{ 'cart.note' | t }}<textarea name="note">{{ cart.note }}</textarea></label>
+        {%- endif -%}
+        <button class="btn btn--ghost btn--small" type="submit" name="update">{{ 'cart.update' | t }}</button>
+        {% render 'cart-summary' %}
+      </form>
+      {%- if additional_checkout_buttons -%}<div class="express">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+{% schema %}
+{ "name": "Cart", "settings": [ { "type": "checkbox", "id": "show_note", "label": "Show order note", "default": true } ] }
+{% endschema %}

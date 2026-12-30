@@ -1,0 +1,136 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "image": "shopify://shop_images/DSC02196.jpg",
+        "overlay": 20
+      }
+    },
+    "work": {
+      "type": "work-gallery",
+      "settings": {
+        "link_label": "All work",
+        "limit": 6
+      },
+      "blocks": {
+        "b0": {
+          "type": "project",
+          "settings": {
+            "title": "Placeholder: Wrestling project",
+            "category": "Wrestling"
+          }
+        },
+        "b1": {
+          "type": "project",
+          "settings": {
+            "title": "Placeholder: Music Videos project",
+            "category": "Music Videos"
+          }
+        },
+        "b2": {
+          "type": "project",
+          "settings": {
+            "title": "Placeholder: Portraits project",
+            "category": "Portraits"
+          }
+        },
+        "b3": {
+          "type": "project",
+          "settings": {
+            "title": "Placeholder: Commercial project",
+            "category": "Commercial"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "services": {
+      "type": "services",
+      "settings": {
+        "link_label": "All services"
+      },
+      "blocks": {
+        "b0": {
+          "type": "service",
+          "settings": {
+            "title": "Video production and music videos",
+            "text": "Concept, shoot and edit for artists and projects that need to move."
+          }
+        },
+        "b1": {
+          "type": "service",
+          "settings": {
+            "title": "Photography and portraits",
+            "text": "Portraits, promo shots and editorial sets, on location."
+          }
+        },
+        "b2": {
+          "type": "service",
+          "settings": {
+            "title": "Wrestling and live event media",
+            "text": "Ringside photo and video coverage for independent shows and talent."
+          }
+        },
+        "b3": {
+          "type": "service",
+          "settings": {
+            "title": "Post-production and motion graphics",
+            "text": "Editing, color, titles and animated graphics for footage you already have."
+          }
+        },
+        "b4": {
+          "type": "service",
+          "settings": {
+            "title": "Brand and social media content",
+            "text": "Short-form video, photo and design made for your feeds."
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "shop": {
+      "type": "featured-shop",
+      "settings": {
+        "collection": "mad-motion",
+        "spotlight": "digital-product"
+      }
+    },
+    "about": {
+      "type": "about",
+      "settings": {
+        "link_label": "More about us"
+      }
+    },
+    "cta": {
+      "type": "final-cta",
+      "settings": {}
+    },
+    "intro": {
+      "type": "intro",
+      "settings": {
+        "image": "shopify://shop_images/DSC02196.jpg"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "hero",
+    "work",
+    "services",
+    "shop",
+    "about",
+    "cta"
+  ]
+}

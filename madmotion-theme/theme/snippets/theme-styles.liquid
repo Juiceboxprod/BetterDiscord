@@ -1,0 +1,28 @@
+{%- liquid
+  assign body_font = settings.body_font
+-%}
+<style>
+  {{ body_font | font_face: font_display: 'swap' }}
+  {{ body_font | font_modify: 'weight', '600' | font_face: font_display: 'swap' }}
+  {%- if settings.brand_font_file != blank -%}
+  @font-face {
+    font-family: 'Art Dystopia';
+    src: url({{ settings.brand_font_file | file_url }});
+    font-display: swap;
+  }
+  {%- endif -%}
+  :root {
+    --bg: {{ settings.color_bg }};
+    --surface: {{ settings.color_surface }};
+    --surface-2: {{ settings.color_surface_2 }};
+    --text: {{ settings.color_text }};
+    --muted: {{ settings.color_muted }};
+    --line: {{ settings.color_line }};
+    --accent: {{ settings.color_accent }};
+    --font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
+    --font-brand: {% if settings.brand_font_file != blank %}'Art Dystopia', {% endif %}'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+    --product-ratio: {{ settings.product_ratio }};
+    --logo-h: {{ settings.logo_height }}px;
+  }
+</style>
+{{ 'base.css' | asset_url | stylesheet_tag }}

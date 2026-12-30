@@ -1,0 +1,15 @@
+<div class="section"><div class="wrap wrap--narrow">
+  <p><a href="{{ routes.account_url }}">{{ 'general.account' | t }}</a></p>
+  <h1 class="display">{{ order.name }}</h1>
+  <p class="muted">{{ order.created_at | date: format: 'date' }} · {{ order.financial_status_label }} · {{ order.fulfillment_status_label }}</p>
+  <ul class="plain">
+    {%- for item in order.line_items -%}
+      <li>{{ item.title }} × {{ item.quantity }} — {{ item.final_line_price | money }}
+        {%- if item.fulfillment.tracking_url %} <a href="{{ item.fulfillment.tracking_url }}">{{ 'account.track' | t }}</a>{% endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+  {%- for shipping in order.shipping_methods -%}<p>{{ shipping.title }}: {{ shipping.price | money }}</p>{%- endfor -%}
+  {%- for tax in order.tax_lines -%}<p>{{ tax.title }}: {{ tax.price | money }}</p>{%- endfor -%}
+  <p><strong>{{ order.total_price | money_with_currency }}</strong></p>
+</div></div>

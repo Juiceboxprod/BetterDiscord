@@ -1,0 +1,55 @@
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <p class="footer__brand brand">{% render 'brand-mark' %}</p>
+      <p class="muted">{{ section.settings.tagline }}</p>
+    </div>
+    <nav aria-label="{{ 'general.footer_nav' | t }}">
+      <ul class="plain">
+        {%- for link in section.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+        {%- if settings.instagram_url != blank -%}<li><a href="{{ settings.instagram_url }}" rel="noopener" target="_blank">Instagram {{ settings.instagram_handle }}</a></li>{%- endif -%}
+        {%- if settings.tiktok_url != blank -%}<li><a href="{{ settings.tiktok_url }}" rel="noopener" target="_blank">TikTok</a></li>{%- endif -%}
+        {%- if settings.youtube_url != blank -%}<li><a href="{{ settings.youtube_url }}" rel="noopener" target="_blank">YouTube</a></li>{%- endif -%}
+        {%- if settings.contact_email != blank -%}<li><a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></li>{%- endif -%}
+      </ul>
+    </nav>
+    <div>
+      {%- if section.settings.show_newsletter -%}
+        {%- form 'customer', id: 'newsletter', class: 'newsletter' -%}
+          <label for="newsletter-email">{{ section.settings.newsletter_label }}</label>
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="newsletter__row">
+            <input id="newsletter-email" type="email" name="contact[email]" autocomplete="email" required>
+            <button class="btn btn--small" type="submit">{{ 'general.subscribe' | t }}</button>
+          </div>
+          {%- if form.posted_successfully? -%}<p role="status">{{ 'general.subscribed' | t }}</p>{%- endif -%}
+          {{ form.errors | default_errors }}
+        {%- endform -%}
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="wrap footer__legal">
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+    <ul class="plain plain--row">
+      {%- for policy in shop.policies -%}{%- if policy != blank -%}<li><a href="{{ policy.url }}">{{ policy.title }}</a></li>{%- endif -%}{%- endfor -%}
+    </ul>
+    {%- if section.settings.show_payment -%}
+      <ul class="plain plain--row payment">
+        {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Independent creative production. Louisville, Kentucky. Since 2018." },
+    { "type": "link_list", "id": "menu", "label": "Footer menu", "default": "footer" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show email signup", "default": false },
+    { "type": "text", "id": "newsletter_label", "label": "Signup label", "default": "New releases and drops" },
+    { "type": "checkbox", "id": "show_payment", "label": "Show payment icons", "default": true }
+  ]
+}
+{% endschema %}

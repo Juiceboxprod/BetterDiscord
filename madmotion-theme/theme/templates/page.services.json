@@ -1,0 +1,118 @@
+{
+  "sections": {
+    "intro": {
+      "type": "page-intro",
+      "settings": {
+        "eyebrow": "Louisville and beyond",
+        "heading": "Services",
+        "text": "Video, photo, post and content. Tell us what you need and we'll quote it."
+      }
+    },
+    "services": {
+      "type": "services",
+      "settings": {
+        "heading": ""
+      },
+      "blocks": {
+        "b0": {
+          "type": "service",
+          "settings": {
+            "title": "Video production and music videos",
+            "text": "Concept, shoot and edit for artists and projects that need to move."
+          }
+        },
+        "b1": {
+          "type": "service",
+          "settings": {
+            "title": "Photography and portraits",
+            "text": "Portraits, promo shots and editorial sets, on location."
+          }
+        },
+        "b2": {
+          "type": "service",
+          "settings": {
+            "title": "Wrestling and live event media",
+            "text": "Ringside photo and video coverage for independent shows and talent."
+          }
+        },
+        "b3": {
+          "type": "service",
+          "settings": {
+            "title": "Post-production and motion graphics",
+            "text": "Editing, color, titles and animated graphics for footage you already have."
+          }
+        },
+        "b4": {
+          "type": "service",
+          "settings": {
+            "title": "Brand and social media content",
+            "text": "Short-form video, photo and design made for your feeds."
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "work": {
+      "type": "work-gallery",
+      "settings": {
+        "eyebrow": "Samples",
+        "heading": "Recent work",
+        "featured_only": false,
+        "limit": 4,
+        "show_filters": false
+      },
+      "blocks": {
+        "b0": {
+          "type": "project",
+          "settings": {
+            "title": "Placeholder: Wrestling project",
+            "category": "Wrestling"
+          }
+        },
+        "b1": {
+          "type": "project",
+          "settings": {
+            "title": "Placeholder: Music Videos project",
+            "category": "Music Videos"
+          }
+        },
+        "b2": {
+          "type": "project",
+          "settings": {
+            "title": "Placeholder: Portraits project",
+            "category": "Portraits"
+          }
+        },
+        "b3": {
+          "type": "project",
+          "settings": {
+            "title": "Placeholder: Commercial project",
+            "category": "Commercial"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "cta": {
+      "type": "final-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "intro",
+    "services",
+    "work",
+    "cta"
+  ]
+}

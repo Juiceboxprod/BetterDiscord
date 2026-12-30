@@ -1,0 +1,22 @@
+{%- liquid
+  assign target = variant | default: product
+  assign price = target.price
+  assign compare = target.compare_at_price
+-%}
+<span class="price">
+  {%- if product.price_varies and variant == blank -%}
+    {{ 'products.from' | t: price: '' }} {{ product.price_min | money }}
+  {%- else -%}
+    {%- if compare > price -%}
+      <span class="visually-hidden">{{ 'products.sale_price' | t }}</span>
+      <span>{{ price | money }}</span>
+      <span class="visually-hidden">{{ 'products.regular_price' | t }}</span>
+      <s>{{ compare | money }}</s>
+    {%- else -%}
+      <span>{{ price | money }}</span>
+    {%- endif -%}
+  {%- endif -%}
+  {%- if target.unit_price_measurement -%}
+    <small>{{ target.unit_price | money }} / {% if target.unit_price_measurement.reference_value != 1 %}{{ target.unit_price_measurement.reference_value }}{% endif %}{{ target.unit_price_measurement.reference_unit }}</small>
+  {%- endif -%}
+</span>

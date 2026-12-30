@@ -1,0 +1,11 @@
+{%- if heading != blank -%}
+<div class="section-head" data-reveal>
+  <div>
+    {%- if eyebrow != blank -%}<p class="eyebrow">{{ eyebrow }}</p>{%- endif -%}
+    <h2 class="display">{{ heading }}</h2>
+  </div>
+  {%- if link != blank and link_label != blank -%}
+    <a class="text-link" href="{{ link }}">{{ link_label }}</a>
+  {%- endif -%}
+</div>
+{%- endif -%}

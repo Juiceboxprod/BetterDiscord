@@ -1,0 +1,27 @@
+{%- comment -%}
+  title, category, context, image (image object), url, client, index
+{%- endcomment -%}
+<figure class="project" data-category="{{ category | handleize }}" data-reveal>
+  {%- liquid
+    assign wrapper = 'div'
+    if url != blank or image
+      assign wrapper = 'a'
+    endif
+  -%}
+  <{{ wrapper }} class="project__media"
+    {%- if url != blank %} href="{{ url }}"
+    {%- elsif image %} href="{{ image | image_url: width: 2400 }}" data-lightbox data-caption="{{ title | escape }}{% if context != blank %} — {{ context | strip_html | escape }}{% endif %}"
+    {%- endif %}>
+    {%- if image -%}
+      {%- assign card_alt = image.alt | default: title -%}
+      {% render 'image', image: image, sizes: '(min-width: 750px) 55vw, 100vw', alt: card_alt %}
+    {%- else -%}
+      {% render 'placeholder', label: 'Placeholder: add your photo' %}
+    {%- endif -%}
+  </{{ wrapper }}>
+  <figcaption class="project__caption">
+    <p class="eyebrow">{{ category }}{% if client != blank %} · {{ client }}{% endif %}</p>
+    <h3>{% if url != blank %}<a href="{{ url }}">{{ title }}</a>{% else %}{{ title }}{% endif %}</h3>
+    {%- if context != blank -%}<p>{{ context }}</p>{%- endif -%}
+  </figcaption>
+</figure>

@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "intro": {
+      "type": "page-intro",
+      "settings": {
+        "eyebrow": "Portfolio",
+        "heading": "Work"
+      }
+    },
+    "work": {
+      "type": "work-gallery",
+      "settings": {
+        "heading": "",
+        "padding": "tight",
+        "limit": 50
+      },
+      "blocks": {
+        "b0": {
+          "type": "project",
+          "settings": {
+            "title": "Placeholder: Wrestling project",
+            "category": "Wrestling"
+          }
+        },
+        "b1": {
+          "type": "project",
+          "settings": {
+            "title": "Placeholder: Music Videos project",
+            "category": "Music Videos"
+          }
+        },
+        "b2": {
+          "type": "project",
+          "settings": {
+            "title": "Placeholder: Portraits project",
+            "category": "Portraits"
+          }
+        },
+        "b3": {
+          "type": "project",
+          "settings": {
+            "title": "Placeholder: Commercial project",
+            "category": "Commercial"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "cta": {
+      "type": "final-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "intro",
+    "work",
+    "cta"
+  ]
+}
