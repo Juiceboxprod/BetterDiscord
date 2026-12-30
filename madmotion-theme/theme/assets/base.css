@@ -281,3 +281,28 @@ summary{min-height:48px;padding:.75rem 0;cursor:pointer}
 }
 @keyframes enter{from{opacity:0;transform:translateY(16px)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+
+.intro{--x:50%;--y:45%;--tx:0;--ty:0;--r:clamp(120px,22vmax,340px);position:fixed;inset:0;width:100%;max-width:100%;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--text);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.intro__photo{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 30%,rgb(0 0 0/.12) 100%);mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 30%,rgb(0 0 0/.12) 100%)}
+.intro__photo img{width:100%;height:100%;object-fit:cover}
+.intro__stage{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:2rem;text-align:center}
+.intro__logo{transform:translate(calc(var(--tx) * 22px),calc(var(--ty) * 22px));filter:drop-shadow(0 4px 28px #000)}
+.intro__logo .brand__logo{height:min(46vh,26rem);max-width:80vw}
+.intro__logo .brand__text{font-size:clamp(2.5rem,10vw,6rem)}
+.intro__line{margin:0;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 10px #000}
+.intro__enter{min-width:11rem}
+.intro__hint{position:absolute;bottom:max(1.25rem,env(safe-area-inset-bottom));margin:0;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 1px 8px #000}
+.intro__hint-touch{display:none}
+@media (hover:none){.intro__hint-fine{display:none}.intro__hint-touch{display:inline}}
+.intro-active .enter{animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference){
+  .intro{transition:clip-path .65s cubic-bezier(.7,0,.2,1),opacity .65s ease;clip-path:inset(0 0 0 0)}
+  .intro.is-leaving{clip-path:inset(0 0 100% 0);opacity:.6}
+  .intro[open] .intro__logo .brand__logo,.intro[open] .intro__logo .brand__text{animation:intro-logo 1.3s cubic-bezier(.2,.8,.2,1) .15s backwards}
+  .intro[open] .intro__line{animation:enter .7s ease .9s backwards}
+  .intro[open] .intro__enter{animation:enter .7s ease 1.15s backwards}
+  .intro[open] .intro__hint{animation:enter .7s ease 1.6s backwards}
+  .intro[open] .intro__photo{animation:intro-fade 1.2s ease .5s backwards}
+}
+@keyframes intro-logo{0%{opacity:0;transform:scale(1.35);filter:blur(14px);clip-path:inset(0 0 100% 0)}55%{opacity:1}100%{clip-path:inset(0 0 0 0)}}
+@keyframes intro-fade{from{opacity:0}}

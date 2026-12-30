@@ -116,9 +116,16 @@
     "cta": {
       "type": "final-cta",
       "settings": {}
+    },
+    "intro": {
+      "type": "intro",
+      "settings": {
+        "image": "shopify://shop_images/DSC02196.jpg"
+      }
     }
   },
   "order": [
+    "intro",
     "hero",
     "work",
     "services",

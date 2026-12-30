@@ -1,0 +1,112 @@
+{%- liquid
+  assign image = section.settings.image
+-%}
+<dialog class="intro" id="intro-{{ section.id }}" aria-label="{{ 'intro.label' | t }}" data-frequency="{{ section.settings.frequency }}" data-wait="{{ section.settings.wait }}">
+  {%- if image -%}
+    <div class="intro__photo" aria-hidden="true">
+      {{ image | image_url: width: 2000 | image_tag: loading: 'lazy', alt: '', sizes: '100vw', widths: '750,1100,1500,2000' }}
+    </div>
+  {%- endif -%}
+  <div class="intro__stage">
+    <div class="intro__logo">{% render 'brand-mark' %}</div>
+    <p class="intro__line">{{ section.settings.line }}</p>
+    <button class="btn intro__enter" type="button" data-intro-enter autofocus>{{ section.settings.button }}</button>
+    {%- if image -%}
+      <p class="intro__hint" aria-hidden="true"><span class="intro__hint-fine">{{ 'intro.move' | t }}</span><span class="intro__hint-touch">{{ 'intro.drag' | t }}</span></p>
+    {%- endif -%}
+  </div>
+</dialog>
+
+<script>
+  (function () {
+    var box = document.getElementById('intro-{{ section.id }}');
+    if (!box || !box.showModal) return;
+    var editor = {{ request.design_mode | default: false | json }};
+    var key = 'mmm-intro';
+    var mode = box.dataset.frequency;
+    var forced = /[?&]intro=1/.test(location.search);
+    var store = null;
+    try { store = mode === 'once' ? localStorage : sessionStorage; } catch (e) {}
+    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen = mode !== 'always' && store && store.getItem(key);
+    var timer, frame, start, leaving = false, touched = false;
+
+    function place(x, y) {
+      box.style.setProperty('--x', x + 'px');
+      box.style.setProperty('--y', y + 'px');
+    }
+    /* The light drifts on its own until the visitor takes over */
+    function drift(t) {
+      if (touched || !box.open) return;
+      place(innerWidth * (0.5 + 0.28 * Math.sin(t / 1100)), innerHeight * (0.45 + 0.18 * Math.sin(t / 800)));
+      frame = requestAnimationFrame(drift);
+    }
+    function open() {
+      leaving = false;
+      touched = false;
+      start = null;
+      box.classList.remove('is-leaving');
+      document.documentElement.classList.add('intro-active');
+      box.showModal();
+      frame = requestAnimationFrame(drift);
+      var wait = Number(box.dataset.wait);
+      if (wait && !editor) timer = setTimeout(leave, wait * 1000);
+    }
+    function close() {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      document.documentElement.classList.remove('intro-active');
+      if (box.open) box.close();
+    }
+    function leave() {
+      if (leaving) return;
+      leaving = true;
+      clearTimeout(timer);
+      box.classList.add('is-leaving');
+      setTimeout(close, 650);
+    }
+    function explore(e) {
+      /* A resting cursor can report a position without moving; wait for real movement */
+      if (e.type === 'pointermove' && !touched) {
+        if (!start) start = [e.clientX, e.clientY];
+        if (Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 12) return;
+      }
+      touched = true;
+      clearTimeout(timer);
+      place(e.clientX, e.clientY);
+      box.style.setProperty('--tx', (e.clientX / innerWidth - 0.5).toFixed(3));
+      box.style.setProperty('--ty', (e.clientY / innerHeight - 0.5).toFixed(3));
+    }
+
+    box.addEventListener('pointermove', explore);
+    box.addEventListener('pointerdown', explore);
+    box.addEventListener('wheel', leave, { passive: true });
+    box.addEventListener('cancel', function (e) { e.preventDefault(); leave(); });
+    box.addEventListener('close', close);
+    box.querySelector('[data-intro-enter]').addEventListener('click', leave);
+
+    if (editor) {
+      document.addEventListener('shopify:section:select', function (e) { if (e.target.contains(box) && !box.open) open(); });
+      document.addEventListener('shopify:section:deselect', function (e) { if (e.target.contains(box)) close(); });
+      return;
+    }
+    if (reduced || (seen && !forced)) return;
+    if (store) store.setItem(key, '1');
+    open();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Intro screen",
+  "settings": [
+    { "type": "paragraph", "content": "Select this section to preview the intro. On the live site it is skipped for visitors who turn on reduced motion. Add ?intro=1 to the address to replay it." },
+    { "type": "image_picker", "id": "image", "label": "Photo revealed by the spotlight" },
+    { "type": "text", "id": "line", "label": "Line under the logo", "default": "Independent creative production. Louisville." },
+    { "type": "text", "id": "button", "label": "Button", "default": "Enter" },
+    { "type": "select", "id": "frequency", "label": "How often", "default": "session", "options": [ { "value": "session", "label": "Once per visit" }, { "value": "once", "label": "Only the first time ever" }, { "value": "always", "label": "Every time" } ] },
+    { "type": "range", "id": "wait", "label": "Enter automatically after", "info": "Stops counting once the visitor interacts. 0 waits for a tap.", "min": 0, "max": 15, "step": 1, "unit": "s", "default": 7 }
+  ],
+  "presets": [ { "name": "Intro screen" } ]
+}
+{% endschema %}

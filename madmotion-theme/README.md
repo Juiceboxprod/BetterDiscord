@@ -35,6 +35,12 @@ App embeds are per theme: check Customize > App embeds and switch on the ones yo
 | Service text, rates, sample photos | Customize > Services (the home and Services pages are edited separately) |
 | Profile photo and About text | Customize > About |
 
+## Intro screen
+A first-visit intro on the homepage: your logo animates in and a cursor or finger spotlight reveals a photo.
+Customize > Home > **Intro screen** changes the photo, text, button, how often it shows and the auto-enter delay;
+hide or remove the section to turn it off. Replay it by adding `?intro=1` to the homepage address. It is skipped for
+visitors with reduced motion enabled or JavaScript off, and it does not show when someone lands on another page.
+
 ## Adding portfolio projects (no code)
 Quick way: Customize > Portfolio gallery > add a **Project** block (photo, title, category, context, optional link).
 Without a link the photo opens full size. The home and Work pages each have their own blocks.
