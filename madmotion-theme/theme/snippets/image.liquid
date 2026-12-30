@@ -1,0 +1,13 @@
+{%- comment -%}
+  image, sizes, class, alt, eager
+{%- endcomment -%}
+{%- liquid
+  assign loading = 'lazy'
+  assign priority = 'auto'
+  if eager
+    assign loading = 'eager'
+    assign priority = 'high'
+  endif
+  assign alt_text = alt | default: image.alt | default: ''
+-%}
+{{ image | image_url: width: 2400 | image_tag: loading: loading, fetchpriority: priority, sizes: sizes, widths: '360,540,750,1100,1500,2000,2400', class: class, alt: alt_text }}

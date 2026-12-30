@@ -1,0 +1,30 @@
+[
+  { "name": "theme_info", "theme_name": "Mad Motion", "theme_version": "1.0.0", "theme_author": "Mad Motion Media", "theme_documentation_url": "https://madmotionmedia.com", "theme_support_url": "https://madmotionmedia.com" },
+  { "name": "Brand", "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Upload the original artwork, ideally a transparent PNG or SVG in white." },
+    { "type": "range", "id": "logo_height", "label": "Logo height", "min": 20, "max": 72, "step": 2, "unit": "px", "default": 34 },
+    { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+    { "type": "text", "id": "brand_font_file", "label": "Art Dystopia font file name", "info": "Upload your licensed .woff2 in Content > Files, then type its exact file name here, e.g. art-dystopia.woff2" }
+  ] },
+  { "name": "Typography", "settings": [ { "type": "font_picker", "id": "body_font", "label": "Body font", "default": "assistant_n4" } ] },
+  { "name": "Colors", "settings": [
+    { "type": "color", "id": "color_bg", "label": "Background", "default": "#080808" },
+    { "type": "color", "id": "color_surface", "label": "Section surface", "default": "#121212" },
+    { "type": "color", "id": "color_surface_2", "label": "Raised surface", "default": "#1c1c1c" },
+    { "type": "color", "id": "color_text", "label": "Text", "default": "#f4f2ee" },
+    { "type": "color", "id": "color_muted", "label": "Secondary text", "default": "#a19e99" },
+    { "type": "color", "id": "color_line", "label": "Borders", "default": "#2a2a2a" },
+    { "type": "color", "id": "color_accent", "label": "Accent", "default": "#f4f2ee" }
+  ] },
+  { "name": "Products and cart", "settings": [
+    { "type": "select", "id": "product_ratio", "label": "Product image shape", "default": "4/5", "options": [ { "value": "1/1", "label": "Square" }, { "value": "4/5", "label": "Portrait 4:5" }, { "value": "2/3", "label": "Portrait 2:3" } ] },
+    { "type": "select", "id": "cart_type", "label": "Cart", "default": "drawer", "options": [ { "value": "drawer", "label": "Drawer" }, { "value": "page", "label": "Page" } ] }
+  ] },
+  { "name": "Contact and social", "settings": [
+    { "type": "text", "id": "contact_email", "label": "Public contact email", "info": "Only add an inbox you have confirmed receives mail." },
+    { "type": "url", "id": "instagram_url", "label": "Instagram URL" },
+    { "type": "text", "id": "instagram_handle", "label": "Instagram handle", "default": "@madmotionmedia" },
+    { "type": "url", "id": "tiktok_url", "label": "TikTok URL" },
+    { "type": "url", "id": "youtube_url", "label": "YouTube URL" }
+  ] }
+]

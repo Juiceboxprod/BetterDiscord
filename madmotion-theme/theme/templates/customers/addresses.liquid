@@ -1,0 +1,22 @@
+<div class="section"><div class="wrap wrap--narrow">
+  <p><a href="{{ routes.account_url }}">{{ 'general.account' | t }}</a></p>
+  <h1 class="display">{{ 'account.addresses' | t }}</h1>
+  {%- paginate customer.addresses by 10 -%}
+    {%- for address in customer.addresses -%}
+      <div class="post">
+        {{ address | format_address }}
+        <details><summary>{{ 'account.edit' | t }}</summary>
+          {%- form 'customer_address', address, class: 'form' -%}{% render 'address-fields', form: form %}{%- endform -%}
+        </details>
+        <form action="{{ address.url }}" method="post">
+          <input type="hidden" name="_method" value="delete">
+          <button class="btn btn--ghost btn--small" type="submit">{{ 'account.delete' | t }}</button>
+        </form>
+      </div>
+    {%- endfor -%}
+    {% render 'pagination', paginate: paginate %}
+  {%- endpaginate -%}
+  <details><summary>{{ 'account.add_address' | t }}</summary>
+    {%- form 'customer_address', customer.new_address, class: 'form' -%}{% render 'address-fields', form: form %}{%- endform -%}
+  </details>
+</div></div>

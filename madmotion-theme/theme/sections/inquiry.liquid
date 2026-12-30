@@ -1,0 +1,81 @@
+<section class="section" id="inquiry">
+  <div class="wrap inquiry">
+    <div>
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1 class="display">{{ section.settings.heading }}</h1>
+      <p class="muted">{{ section.settings.text }}</p>
+      <ul class="plain inquiry__direct">
+        {%- if settings.contact_email != blank -%}<li>{{ 'contact.email_direct' | t }} <a href="mailto:{{ settings.contact_email }}?subject=Project%20inquiry">{{ settings.contact_email }}</a></li>{%- endif -%}
+        {%- if settings.instagram_url != blank -%}<li>{{ 'contact.dm' | t }} <a href="{{ settings.instagram_url }}" target="_blank" rel="noopener">{{ settings.instagram_handle }}</a></li>{%- endif -%}
+      </ul>
+    </div>
+
+    {%- form 'contact', id: 'InquiryForm', class: 'form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="notice" role="status" tabindex="-1" data-focus>{{ 'contact.success' | t }}</p>
+      {%- endif -%}
+      {%- if form.errors -%}
+        <div class="notice notice--error" role="alert" tabindex="-1" data-focus>
+          <p>{{ 'contact.error' | t }}</p>
+          <ul>{%- for field in form.errors -%}<li>{% if field != 'form' %}{{ form.errors.translated_fields[field] | capitalize }}: {% endif %}{{ form.errors.messages[field] }}</li>{%- endfor -%}</ul>
+        </div>
+      {%- endif -%}
+      <input type="hidden" name="contact[Form]" value="Project inquiry">
+
+      <div class="form__row">
+        <label>{{ 'contact.name' | t }} *
+          <input type="text" name="contact[name]" autocomplete="name" required value="{{ form.name }}">
+        </label>
+        <label>{{ 'contact.email' | t }} *
+          <input type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}" {% if form.errors contains 'email' %}aria-invalid="true"{% endif %}>
+        </label>
+      </div>
+      <div class="form__row">
+        <label>{{ 'contact.business' | t }}
+          <input type="text" name="contact[Business or artist]" autocomplete="organization">
+        </label>
+        <label>{{ 'contact.service' | t }} *
+          <select name="contact[Service]" required data-service>
+            <option value="">{{ 'contact.choose' | t }}</option>
+            {%- assign services = section.settings.services | newline_to_br | split: '<br />' -%}
+            {%- for service in services -%}
+              {%- assign name = service | strip -%}
+              {%- if name != blank -%}<option>{{ name }}</option>{%- endif -%}
+            {%- endfor -%}
+          </select>
+        </label>
+      </div>
+      <div class="form__row">
+        <label>{{ 'contact.location' | t }}
+          <input type="text" name="contact[Shoot location]">
+        </label>
+        <label>{{ 'contact.date' | t }}
+          <input type="text" name="contact[Date or timeframe]">
+        </label>
+      </div>
+      <label>{{ 'contact.budget' | t }}
+        <input type="text" name="contact[Budget range]" inputmode="text">
+      </label>
+      <label>{{ 'contact.details' | t }} *
+        <textarea name="contact[body]" rows="6" required>{{ form.body }}</textarea>
+      </label>
+      <button class="btn" type="submit">{{ section.settings.button }}</button>
+      <p class="muted small">{{ section.settings.note }}</p>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Project inquiry form",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line", "default": "Contact" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Request a quote" },
+    { "type": "textarea", "id": "text", "label": "Intro", "default": "Tell us what you need. This is a quote request, not a purchase or a confirmed booking." },
+    { "type": "textarea", "id": "services", "label": "Service options (one per line)", "default": "Video production\nMusic video\nPhotography / portraits\nWrestling / live event media\nEditing / motion graphics\nBrand / social content\nSomething else" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Send request" },
+    { "type": "text", "id": "note", "label": "Note under button", "default": "* Required. Your details are only used to answer this request." }
+  ],
+  "presets": [ { "name": "Project inquiry form" } ]
+}
+{% endschema %}

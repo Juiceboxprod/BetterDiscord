@@ -1,0 +1,54 @@
+<div class="section">
+  <div class="wrap">
+    {%- paginate collection.products by section.settings.per_page -%}
+      <header class="page-head">
+        <h1 class="display">{{ collection.title }}</h1>
+        {%- if collection.description != blank -%}<div class="rte muted">{{ collection.description }}</div>{%- endif -%}
+      </header>
+
+      {%- if section.settings.menu.links.size > 0 -%}
+        <nav class="filters" aria-label="{{ 'collections.browse' | t }}">
+          {%- for link in section.settings.menu.links -%}<a class="chip" href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title }}</a>{%- endfor -%}
+        </nav>
+      {%- endif -%}
+
+      <div class="toolbar">
+        <p class="muted">{{ 'collections.count' | t: count: collection.products_count }}</p>
+        {%- if collection.products_count > 1 -%}
+          <form method="get" data-auto-submit>
+            {%- assign sort = collection.sort_by | default: collection.default_sort_by -%}
+            {%- for filter in collection.filters -%}
+              {%- for value in filter.active_values -%}<input type="hidden" name="{{ value.param_name }}" value="{{ value.value }}">{%- endfor -%}
+            {%- endfor -%}
+            <label>{{ 'collections.sort' | t }}
+              <select name="sort_by">
+                {%- for option in collection.sort_options -%}<option value="{{ option.value }}" {% if option.value == sort %}selected{% endif %}>{{ option.name }}</option>{%- endfor -%}
+              </select>
+            </label>
+            <noscript><button class="btn btn--small" type="submit">{{ 'collections.apply' | t }}</button></noscript>
+          </form>
+        {%- endif -%}
+      </div>
+
+      {%- if collection.products.size > 0 -%}
+        <h2 class="visually-hidden">{{ 'nav.shop' | t }}</h2>
+        <div class="product-grid">
+          {%- for product in collection.products -%}{% render 'product-card', product: product %}{%- endfor -%}
+        </div>
+      {%- else -%}
+        <p class="muted">{{ 'collections.empty' | t }} <a href="{{ routes.all_products_collection_url }}">{{ 'collections.view_all' | t }}</a></p>
+      {%- endif -%}
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Category links (menu)" },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 }
+  ]
+}
+{% endschema %}

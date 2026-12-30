@@ -1,0 +1,58 @@
+{%- liquid
+  assign source = section.settings.collection
+  if source == blank
+    assign source = collections.all
+  endif
+  assign spotlight = section.settings.spotlight
+-%}
+<section class="section">
+  <div class="wrap">
+    {%- assign shop_link = section.settings.collection.url | default: routes.all_products_collection_url -%}
+    {% render 'section-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, link: shop_link, link_label: section.settings.link_label %}
+
+    {%- if source.products.size > 0 -%}
+      <div class="product-grid">
+        {%- for product in source.products limit: section.settings.limit -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="muted">{{ 'collections.empty' | t }}</p>
+    {%- endif -%}
+
+    {%- if spotlight != blank -%}
+      <article class="spotlight" data-reveal>
+        <a class="spotlight__media" href="{{ spotlight.url }}" tabindex="-1" aria-hidden="true">
+          {%- if spotlight.featured_image -%}
+            {% render 'image', image: spotlight.featured_image, sizes: '(min-width: 750px) 50vw, 100vw' %}
+          {%- else -%}
+            {% render 'placeholder', label: spotlight.title %}
+          {%- endif -%}
+        </a>
+        <div class="spotlight__body">
+          <p class="eyebrow">{{ section.settings.spotlight_eyebrow }}</p>
+          <h3 class="display">{{ spotlight.title }}</h3>
+          <p class="muted">{{ spotlight.description | strip_html | truncatewords: 30 }}</p>
+          {% render 'price', product: spotlight %}
+          <a class="btn" href="{{ spotlight.url }}">{{ 'products.view' | t }}</a>
+        </div>
+      </article>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured shop",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line", "default": "Shop" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Goods & digital tools" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop all" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Empty shows your whole catalog." },
+    { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "type": "product", "id": "spotlight", "label": "Spotlight product", "info": "For example Mad Motion LUT Pack Vol. 1." },
+    { "type": "text", "id": "spotlight_eyebrow", "label": "Spotlight small line", "default": "Featured release" }
+  ],
+  "presets": [ { "name": "Featured shop" } ]
+}
+{% endschema %}

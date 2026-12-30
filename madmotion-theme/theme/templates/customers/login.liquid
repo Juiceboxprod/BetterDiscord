@@ -1,0 +1,18 @@
+<div class="section"><div class="wrap wrap--narrow">
+  <h1 class="display">{{ 'account.login' | t }}</h1>
+  {%- form 'customer_login', class: 'form' -%}
+    {{ form.errors | default_errors }}
+    <label>{{ 'contact.email' | t }}<input type="email" name="customer[email]" autocomplete="email" required></label>
+    <label>{{ 'account.password' | t }}<input type="password" name="customer[password]" autocomplete="current-password" required></label>
+    <button class="btn" type="submit">{{ 'account.login' | t }}</button>
+  {%- endform -%}
+  <p><a href="{{ routes.account_register_url }}">{{ 'account.create' | t }}</a></p>
+  <details id="recover"><summary>{{ 'account.forgot' | t }}</summary>
+    {%- form 'recover_customer_password', class: 'form' -%}
+      {{ form.errors | default_errors }}
+      {%- if form.posted_successfully? -%}<p role="status">{{ 'account.recover_sent' | t }}</p>{%- endif -%}
+      <label>{{ 'contact.email' | t }}<input type="email" name="email" required></label>
+      <button class="btn btn--ghost" type="submit">{{ 'account.reset' | t }}</button>
+    {%- endform -%}
+  </details>
+</div></div>

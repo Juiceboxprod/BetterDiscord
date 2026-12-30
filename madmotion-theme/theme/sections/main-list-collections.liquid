@@ -1,0 +1,20 @@
+<div class="section">
+  <div class="wrap">
+    <header class="page-head"><h1 class="display">{{ 'nav.shop' | t }}</h1></header>
+    {%- paginate collections by 24 -%}
+      <div class="collection-grid">
+        {%- for collection in collections -%}
+          <a class="tile" href="{{ collection.url }}">
+            {%- assign image = collection.image | default: collection.products.first.featured_image -%}
+            {%- if image -%}{% render 'image', image: image, sizes: '(min-width: 750px) 33vw, 100vw', alt: '' %}{%- endif -%}
+            <span>{{ collection.title }}</span>
+          </a>
+        {%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</div>
+{% schema %}
+{ "name": "Collection list", "settings": [] }
+{% endschema %}

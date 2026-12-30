@@ -1,0 +1,73 @@
+{%- assign heading_link = section.settings.link | default: '/pages/work' -%}
+{%- liquid
+  assign limit = section.settings.limit
+  assign featured_only = section.settings.featured_only
+-%}
+<section class="section section--{{ section.settings.padding }}" id="work-{{ section.id }}">
+  <div class="wrap">
+    {% render 'section-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, link: heading_link, link_label: section.settings.link_label %}
+    {%- if section.settings.heading == blank -%}<h2 class="visually-hidden">{{ 'nav.work' | t }}</h2>{%- endif -%}
+    {%- if section.settings.show_filters -%}
+      <div class="filters" role="group" aria-label="{{ 'work.filter' | t }}" data-filters hidden>
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">{{ 'work.all' | t }}</button>
+        {%- assign categories = section.settings.categories | split: ',' -%}
+        {%- for category in categories -%}
+          {%- assign label = category | strip -%}
+          <button type="button" class="chip" data-filter="{{ label | handleize }}" aria-pressed="false">{{ label }}</button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="work-grid" data-work-grid>
+      {%- assign shown = 0 -%}
+      {%- paginate shop.metaobjects.project.values by 100 -%}
+        {%- for project in shop.metaobjects.project.values -%}
+          {%- if featured_only and project.featured.value != true -%}{%- continue -%}{%- endif -%}
+          {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {% render 'project-card', title: project.title.value, category: project.category.value, context: project.summary.value, image: project.cover.value, url: project.system.url, client: project.client.value %}
+        {%- endfor -%}
+      {%- endpaginate -%}
+      {%- if shown == 0 -%}
+        {%- for block in section.blocks limit: limit -%}
+          <div class="work-grid__block" {{ block.shopify_attributes }}>
+            {% render 'project-card', title: block.settings.title, category: block.settings.category, context: block.settings.context, image: block.settings.image, url: block.settings.link %}
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+    <p class="muted" data-filter-empty hidden>{{ 'work.empty' | t }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Portfolio gallery",
+  "settings": [
+    { "type": "paragraph", "content": "Published 'project' metaobjects appear automatically. Until you have some, the blocks below are shown." },
+    { "type": "text", "id": "eyebrow", "label": "Small line", "default": "Portfolio" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Selected work" },
+    { "type": "url", "id": "link", "label": "Heading link" },
+    { "type": "text", "id": "link_label", "label": "Heading link label" },
+    { "type": "checkbox", "id": "show_filters", "label": "Show category filters", "default": true },
+    { "type": "text", "id": "categories", "label": "Filter categories (comma separated)", "default": "Wrestling, Music Videos, Portraits, Commercial" },
+    { "type": "checkbox", "id": "featured_only", "label": "Only projects marked featured", "default": false },
+    { "type": "range", "id": "limit", "label": "Maximum projects", "min": 2, "max": 50, "step": 2, "default": 24 },
+    { "type": "select", "id": "padding", "label": "Spacing", "default": "normal", "options": [ { "value": "normal", "label": "Normal" }, { "value": "tight", "label": "Tight" } ] }
+  ],
+  "blocks": [
+    {
+      "type": "project",
+      "name": "Project",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Project title" },
+        { "type": "text", "id": "category", "label": "Category", "default": "Wrestling" },
+        { "type": "textarea", "id": "context", "label": "Short context" },
+        { "type": "url", "id": "link", "label": "Link (optional)", "info": "Without a link the photo opens full size." }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Portfolio gallery", "blocks": [ { "type": "project" }, { "type": "project" } ] } ]
+}
+{% endschema %}

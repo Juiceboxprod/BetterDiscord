@@ -1,0 +1,58 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "title",
+          "settings": {}
+        },
+        "b1": {
+          "type": "price",
+          "settings": {}
+        },
+        "b2": {
+          "type": "buy",
+          "settings": {}
+        },
+        "b3": {
+          "type": "description",
+          "settings": {}
+        },
+        "b4": {
+          "type": "detail",
+          "settings": {
+            "title": "Size and fit",
+            "audience": "physical",
+            "metafield": "size_guide"
+          }
+        },
+        "b5": {
+          "type": "detail",
+          "settings": {
+            "title": "Materials and care",
+            "audience": "physical",
+            "metafield": "materials"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

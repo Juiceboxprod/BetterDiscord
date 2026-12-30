@@ -1,0 +1,12 @@
+<div class="section cta">
+  <div class="wrap">
+    <h1 class="display">{{ 'general.not_found' | t }}</h1>
+    <div class="btn-row">
+      <a class="btn" href="{{ routes.root_url }}">{{ 'nav.home' | t }}</a>
+      <a class="btn btn--ghost" href="{{ routes.all_products_collection_url }}">{{ 'nav.shop' | t }}</a>
+    </div>
+  </div>
+</div>
+{% schema %}
+{ "name": "404", "settings": [] }
+{% endschema %}

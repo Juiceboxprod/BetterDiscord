@@ -1,0 +1,112 @@
+{%- liquid
+  assign work_url = section.settings.work_url | default: '/pages/work'
+  assign services_url = section.settings.services_url | default: '/pages/services'
+  assign shop_url = section.settings.shop_url | default: routes.all_products_collection_url
+  assign about_url = section.settings.about_url | default: '/pages/about'
+  assign contact_url = section.settings.contact_url | default: '/pages/contact'
+  assign shop_menu = section.settings.shop_menu
+  assign menu = section.settings.menu
+-%}
+<header class="header" data-header>
+  <button class="icon-btn header__toggle" type="button" data-open="menu-drawer" aria-haspopup="dialog" hidden>
+    {% render 'icon', name: 'menu' %}<span class="visually-hidden">{{ 'general.menu' | t }}</span>
+  </button>
+  <a class="brand" href="{{ routes.root_url }}">{% render 'brand-mark' %}</a>
+
+  <nav class="nav" aria-label="{{ 'general.main_nav' | t }}">
+    <ul>
+      {%- if menu.links.size > 0 -%}
+        {%- for link in menu.links -%}
+          <li {% if link.links.size > 0 %}class="has-sub"{% endif %}>
+            <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title }}</a>
+            {%- if link.links.size > 0 -%}
+              <ul class="subnav">{%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}</ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        <li><a href="{{ work_url }}">{{ 'nav.work' | t }}</a></li>
+        <li><a href="{{ services_url }}">{{ 'nav.services' | t }}</a></li>
+        <li {% if shop_menu.links.size > 0 %}class="has-sub"{% endif %}>
+          <a href="{{ shop_url }}">{{ 'nav.shop' | t }}</a>
+          {%- if shop_menu.links.size > 0 -%}
+            <ul class="subnav">{%- for child in shop_menu.links -%}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}</ul>
+          {%- endif -%}
+        </li>
+        <li><a href="{{ about_url }}">{{ 'nav.about' | t }}</a></li>
+        <li><a href="{{ contact_url }}">{{ 'nav.contact' | t }}</a></li>
+      {%- endif -%}
+    </ul>
+  </nav>
+
+  <div class="header__actions">
+    <a class="icon-btn" href="{{ routes.search_url }}">{% render 'icon', name: 'search' %}<span class="visually-hidden">{{ 'general.search' | t }}</span></a>
+    {%- if shop.customer_accounts_enabled -%}
+      <a class="icon-btn header__account" href="{{ routes.account_url }}">{% render 'icon', name: 'user' %}<span class="visually-hidden">{{ 'general.account' | t }}</span></a>
+    {%- endif -%}
+    <a class="icon-btn" href="{{ routes.cart_url }}" data-cart-link>
+      {% render 'icon', name: 'bag' %}<span class="visually-hidden">{{ 'general.cart' | t }}</span>
+      <span class="cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+    </a>
+    <a class="btn btn--small header__book" href="{{ contact_url }}">{{ section.settings.cta_label }}</a>
+  </div>
+</header>
+
+<dialog class="drawer drawer--menu" id="menu-drawer" aria-label="{{ 'general.menu' | t }}">
+  <div class="drawer__head">
+    <span class="brand">{% render 'brand-mark' %}</span>
+    <button class="icon-btn" type="button" data-close>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.close' | t }}</span></button>
+  </div>
+  <nav aria-label="{{ 'general.mobile_nav' | t }}">
+    <ul class="menu-list">
+      {%- if menu.links.size > 0 -%}
+        {%- for link in menu.links -%}
+          <li><a href="{{ link.url }}">{{ link.title }}</a>
+            {%- if link.links.size > 0 -%}
+              <ul>{%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}</ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        <li><a href="{{ routes.root_url }}">{{ 'nav.home' | t }}</a></li>
+        <li><a href="{{ work_url }}">{{ 'nav.work' | t }}</a></li>
+        <li><a href="{{ services_url }}">{{ 'nav.services' | t }}</a></li>
+        <li><a href="{{ shop_url }}">{{ 'nav.shop' | t }}</a>
+          {%- if shop_menu.links.size > 0 -%}
+            <ul>{%- for child in shop_menu.links -%}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}</ul>
+          {%- endif -%}
+        </li>
+        <li><a href="{{ about_url }}">{{ 'nav.about' | t }}</a></li>
+        <li><a href="{{ contact_url }}">{{ 'nav.contact' | t }}</a></li>
+      {%- endif -%}
+      {%- if shop.customer_accounts_enabled -%}<li><a href="{{ routes.account_url }}">{{ 'general.account' | t }}</a></li>{%- endif -%}
+    </ul>
+  </nav>
+  <a class="btn" href="{{ contact_url }}">{{ section.settings.cta_label }}</a>
+</dialog>
+
+<noscript>
+  <nav class="noscript-nav" aria-label="{{ 'general.mobile_nav' | t }}">
+    <a href="{{ work_url }}">{{ 'nav.work' | t }}</a>
+    <a href="{{ services_url }}">{{ 'nav.services' | t }}</a>
+    <a href="{{ shop_url }}">{{ 'nav.shop' | t }}</a>
+    <a href="{{ about_url }}">{{ 'nav.about' | t }}</a>
+    <a href="{{ contact_url }}">{{ 'nav.contact' | t }}</a>
+  </nav>
+</noscript>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Main menu (optional)", "info": "Leave empty to use Work, Services, Shop, About, Contact with the links below." },
+    { "type": "link_list", "id": "shop_menu", "label": "Shop dropdown menu", "info": "Create a menu of your existing collections in Content > Menus." },
+    { "type": "url", "id": "work_url", "label": "Work link" },
+    { "type": "url", "id": "services_url", "label": "Services link" },
+    { "type": "url", "id": "shop_url", "label": "Shop link" },
+    { "type": "url", "id": "about_url", "label": "About link" },
+    { "type": "url", "id": "contact_url", "label": "Contact / booking link" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Book a Project" }
+  ]
+}
+{% endschema %}

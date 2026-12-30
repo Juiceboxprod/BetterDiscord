@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "inquiry": {
+      "type": "inquiry",
+      "settings": {}
+    }
+  },
+  "order": [
+    "inquiry"
+  ]
+}

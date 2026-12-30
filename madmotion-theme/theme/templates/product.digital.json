@@ -1,0 +1,76 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "title",
+          "settings": {}
+        },
+        "b1": {
+          "type": "price",
+          "settings": {}
+        },
+        "b2": {
+          "type": "buy",
+          "settings": {}
+        },
+        "b3": {
+          "type": "description",
+          "settings": {}
+        },
+        "b4": {
+          "type": "detail",
+          "settings": {
+            "title": "What's included",
+            "audience": "digital",
+            "metafield": "whats_included"
+          }
+        },
+        "b5": {
+          "type": "detail",
+          "settings": {
+            "title": "Supported software",
+            "audience": "digital",
+            "metafield": "compatibility"
+          }
+        },
+        "b6": {
+          "type": "detail",
+          "settings": {
+            "title": "How to install",
+            "audience": "digital",
+            "metafield": "instructions"
+          }
+        },
+        "b7": {
+          "type": "detail",
+          "settings": {
+            "title": "Download info",
+            "audience": "digital",
+            "metafield": "download_info"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ]
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

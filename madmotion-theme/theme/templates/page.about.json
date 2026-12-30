@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "intro": {
+      "type": "page-intro",
+      "settings": {}
+    },
+    "about": {
+      "type": "about",
+      "settings": {}
+    },
+    "cta": {
+      "type": "final-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "intro",
+    "about",
+    "cta"
+  ]
+}

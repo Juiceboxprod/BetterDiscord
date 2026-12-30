@@ -1,0 +1,172 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign digital = false
+  if current.requires_shipping == false and product.gift_card? == false
+    assign digital = true
+  endif
+  assign form_id = 'product-form-' | append: section.id
+-%}
+<div class="wrap product" data-product data-section="{{ section.id }}" data-url="{{ product.url }}" data-unavailable="{{ 'products.unavailable' | t }}">
+  <div class="product__media">
+    {%- if product.media.size > 0 -%}
+      <ul class="media-track" data-media-track tabindex="0" aria-label="{{ 'products.gallery' | t }}">
+        {%- for media in product.media -%}
+          <li class="media-item" data-media-id="{{ media.id }}">
+            {%- case media.media_type -%}
+              {%- when 'image' -%}
+                {%- assign media_alt = media.alt | default: product.title -%}
+                <a href="{{ media | image_url: width: 2400 }}" data-lightbox data-caption="{{ media.alt | default: product.title | escape }}">
+                  {%- if forloop.first -%}
+                    {% render 'image', image: media, sizes: '(min-width: 990px) 55vw, 100vw', eager: true, alt: media_alt %}
+                  {%- else -%}
+                    {% render 'image', image: media, sizes: '(min-width: 990px) 55vw, 100vw', alt: media_alt %}
+                  {%- endif -%}
+                </a>
+              {%- when 'video' -%}
+                {{ media | video_tag: controls: true, preload: 'none' }}
+              {%- when 'external_video' -%}
+                {{ media | external_video_url | external_video_tag }}
+              {%- when 'model' -%}
+                {{ media | model_viewer_tag }}
+            {%- endcase -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if product.media.size > 1 -%}
+        <div class="thumbs" data-thumbs hidden>
+          {%- for media in product.media -%}
+            <button type="button" data-thumb="{{ media.id }}" {% if forloop.first %}aria-current="true"{% endif %}>
+              {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', widths: '80,160' }}
+              <span class="visually-hidden">{{ 'products.show_media' | t: index: forloop.index }}</span>
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      {% render 'placeholder', label: product.title %}
+    {%- endif -%}
+  </div>
+
+  <div class="product__info">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when '@app' -%}
+          {% render block %}
+        {%- when 'title' -%}
+          <div {{ block.shopify_attributes }}>
+            <p class="eyebrow">{% if digital %}{{ 'products.digital' | t }}{% else %}{{ product.type | default: shop.name }}{% endif %}</p>
+            <h1 class="product__title">{{ product.title }}</h1>
+          </div>
+        {%- when 'price' -%}
+          <div data-live="price" {{ block.shopify_attributes }}>
+            {% render 'price', product: product, variant: current %}
+            {%- if cart.taxes_included -%}<p class="muted small">{{ 'products.taxes_included' | t }}</p>{%- endif -%}
+          </div>
+        {%- when 'buy' -%}
+          <div {{ block.shopify_attributes }}>
+            {%- form 'product', product, id: form_id, class: 'buy', novalidate: 'novalidate', data-type: 'add-to-cart' -%}
+              {%- unless product.has_only_default_variant -%}
+                <noscript>
+                  <label>{{ 'products.variant' | t }}
+                    <select name="id">
+                      {%- for variant in product.variants -%}
+                        <option value="{{ variant.id }}" {% if variant == current %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title }} - {{ variant.price | money }}</option>
+                      {%- endfor -%}
+                    </select>
+                  </label>
+                </noscript>
+                <div class="options" data-options hidden>
+                  {%- for option in product.options_with_values -%}
+                    <fieldset>
+                      <legend>{{ option.name }}</legend>
+                      {%- for value in option.values -%}
+                        <label class="swatch">
+                          <input type="radio" name="option-{{ section.id }}-{{ forloop.parentloop.index0 }}" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>
+                          <span>{{ value }}</span>
+                        </label>
+                      {%- endfor -%}
+                    </fieldset>
+                  {%- endfor -%}
+                </div>
+              {%- endunless -%}
+              <input type="hidden" name="id" value="{{ current.id }}" data-variant-id {% unless product.has_only_default_variant %}disabled{% endunless %}>
+              {%- if product.gift_card? and product.selected_or_first_available_variant.available -%}
+                <label>{{ 'products.gift_email' | t }}<input type="email" name="properties[Recipient email]"></label>
+                <input type="hidden" name="properties[__shopify_send_gift_card_to_recipient]" value="on" disabled data-gift-flag>
+              {%- endif -%}
+              <label class="qty">{{ 'products.quantity' | t }}
+                <input type="number" name="quantity" value="1" min="{{ current.quantity_rule.min | default: 1 }}" step="{{ current.quantity_rule.increment | default: 1 }}" inputmode="numeric">
+              </label>
+              <div data-live="buttons">
+                <button class="btn btn--full" type="submit" name="add" {% unless current.available %}disabled{% endunless %}>
+                  {%- if current == blank -%}{{ 'products.unavailable' | t }}{%- elsif current.available -%}{{ 'products.add' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+                </button>
+              </div>
+              {%- if section.settings.dynamic_checkout -%}<div data-dynamic-checkout>{{ form | payment_button }}</div>{%- endif -%}
+              <p class="form-error" role="alert" data-form-error></p>
+            {%- endform -%}
+            {%- unless product.has_only_default_variant -%}
+              <script type="application/json" data-variants>{{ product.variants | json }}</script>
+            {%- endunless -%}
+          </div>
+        {%- when 'description' -%}
+          <div class="rte" {{ block.shopify_attributes }}>{{ product.description }}</div>
+        {%- when 'detail' -%}
+          {%- liquid
+            assign content = block.settings.text
+            if block.settings.metafield != blank
+              assign field = product.metafields.custom[block.settings.metafield]
+              if field != blank
+                assign content = field | metafield_tag
+              endif
+            endif
+            assign visible = false
+            if content != blank
+              if block.settings.audience == 'all'
+                assign visible = true
+              elsif block.settings.audience == 'digital' and digital
+                assign visible = true
+              elsif block.settings.audience == 'physical' and digital == false
+                assign visible = true
+              endif
+            endif
+          -%}
+          {%- if visible -%}
+            <details class="detail" {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.title }}</summary>
+              <div class="rte">{{ content }}</div>
+            </details>
+          {%- endif -%}
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</div>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "dynamic_checkout", "label": "Show Buy it now / express buttons", "default": true }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "title", "name": "Title", "limit": 1, "settings": [] },
+    { "type": "price", "name": "Price", "limit": 1, "settings": [] },
+    { "type": "buy", "name": "Variants and add to cart", "limit": 1, "settings": [] },
+    { "type": "description", "name": "Description", "limit": 1, "settings": [] },
+    {
+      "type": "detail",
+      "name": "Detail drop-down",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Details" },
+        { "type": "select", "id": "audience", "label": "Show on", "default": "all", "options": [ { "value": "all", "label": "All products" }, { "value": "digital", "label": "Digital products" }, { "value": "physical", "label": "Physical products" } ] },
+        { "type": "text", "id": "metafield", "label": "Product metafield key (custom namespace)", "info": "Example: whats_included. Hidden on products where it and the text below are empty." },
+        { "type": "richtext", "id": "text", "label": "Text for every matching product" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Product", "blocks": [ { "type": "title" }, { "type": "price" }, { "type": "buy" }, { "type": "description" } ] } ]
+}
+{% endschema %}

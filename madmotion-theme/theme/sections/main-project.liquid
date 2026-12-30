@@ -1,0 +1,71 @@
+{%- liquid
+  assign project = metaobject
+  assign contact_url = section.settings.contact_url | default: '/pages/contact'
+-%}
+<article class="section">
+  <div class="wrap">
+    {%- if project == blank -%}
+      <p class="muted">{{ 'work.no_project' | t }}</p>
+    {%- else -%}
+      <header class="project-head">
+        <p class="eyebrow">{{ project.category.value }}{% if project.client.value != blank %} · {{ project.client.value }}{% endif %}{% if project.location.value != blank %} · {{ project.location.value }}{% endif %}</p>
+        <h1 class="display">{{ project.title.value }}</h1>
+        {%- if project.summary.value != blank -%}<p class="muted">{{ project.summary.value }}</p>{%- endif -%}
+      </header>
+
+      {%- if project.video.value -%}
+        <div class="video-frame">{{ project.video.value | video_tag: controls: true, preload: 'none' }}</div>
+      {%- elsif project.video_url.value != blank -%}
+        {%- liquid
+          assign url = project.video_url.value | append: ''
+          assign embed = blank
+          if url contains 'youtube.com/watch?v='
+            assign vid = url | split: 'v=' | last | split: '&' | first
+            assign embed = 'https://www.youtube-nocookie.com/embed/' | append: vid
+          elsif url contains 'youtu.be/'
+            assign vid = url | split: 'youtu.be/' | last | split: '?' | first
+            assign embed = 'https://www.youtube-nocookie.com/embed/' | append: vid
+          elsif url contains 'vimeo.com/'
+            assign vid = url | split: 'vimeo.com/' | last | split: '?' | first
+            assign embed = 'https://player.vimeo.com/video/' | append: vid
+          endif
+        -%}
+        {%- if embed != blank -%}
+          <div class="video-frame"><iframe src="{{ embed }}" title="{{ project.title.value | escape }}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+        {%- else -%}
+          <p><a class="btn btn--ghost" href="{{ url }}" target="_blank" rel="noopener">{{ 'work.watch' | t }}</a></p>
+        {%- endif -%}
+      {%- endif -%}
+
+      <div class="gallery">
+        {%- assign images = project.gallery.value -%}
+        {%- if images == blank and project.cover.value -%}
+          {% render 'image', image: project.cover.value, sizes: '100vw', eager: true %}
+        {%- endif -%}
+        {%- for image in images -%}
+          <a href="{{ image | image_url: width: 2400 }}" data-lightbox data-caption="{{ image.alt | default: project.title.value | escape }}">
+            {%- assign gallery_alt = image.alt | default: project.title.value -%}
+            {% render 'image', image: image, sizes: '(min-width: 750px) 50vw, 100vw', alt: gallery_alt %}
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="project-cta">
+      <h2 class="display">{{ section.settings.cta_heading }}</h2>
+      <a class="btn" href="{{ contact_url }}#inquiry">{{ section.settings.cta_label }}</a>
+    </div>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Project case study",
+  "settings": [
+    { "type": "text", "id": "cta_heading", "label": "Closing heading", "default": "Want something like this?" },
+    { "type": "text", "id": "cta_label", "label": "Button", "default": "Book a Project" },
+    { "type": "url", "id": "contact_url", "label": "Button link" }
+  ],
+  "presets": [ { "name": "Project case study" } ]
+}
+{% endschema %}

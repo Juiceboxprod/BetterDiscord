@@ -1,0 +1,22 @@
+<dialog class="drawer drawer--cart" id="cart-drawer" aria-labelledby="cart-drawer-title">
+  <div data-cart-content>
+    <div class="drawer__head">
+      <h2 id="cart-drawer-title">{{ 'general.cart' | t }} (<span data-drawer-count>{{ cart.item_count }}</span>)</h2>
+      <button class="icon-btn" type="button" data-close>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.close' | t }}</span></button>
+    </div>
+    <p class="form-error" role="alert" data-cart-error></p>
+    {%- if cart.item_count == 0 -%}
+      <p class="muted">{{ 'cart.empty' | t }}</p>
+      <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post">
+        {% render 'cart-lines' %}
+        {% render 'cart-summary' %}
+      </form>
+      <a class="text-link" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a>
+    {%- endif -%}
+  </div>
+</dialog>
+{% schema %}
+{ "name": "Cart drawer", "settings": [] }
+{% endschema %}

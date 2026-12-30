@@ -1,0 +1,26 @@
+<ul class="lines">
+  {%- for item in cart.items -%}
+    <li class="line">
+      <a href="{{ item.url }}" class="line__media" tabindex="-1" aria-hidden="true">
+        {%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', widths: '120,240' }}{%- endif -%}
+      </a>
+      <div class="line__body">
+        <a href="{{ item.url }}">{{ item.product.title }}</a>
+        {%- unless item.product.has_only_default_variant -%}<p class="muted small">{{ item.variant.title }}</p>{%- endunless -%}
+        {%- if item.selling_plan_allocation -%}<p class="muted small">{{ item.selling_plan_allocation.selling_plan.name }}</p>{%- endif -%}
+        {%- for property in item.properties -%}
+          {%- assign first = property.first | slice: 0 -%}
+          {%- if property.last != blank and first != '_' -%}<p class="muted small">{{ property.first }}: {{ property.last }}</p>{%- endif -%}
+        {%- endfor -%}
+        {%- for allocation in item.line_level_discount_allocations -%}<p class="muted small">{{ allocation.discount_application.title }} (-{{ allocation.amount | money }})</p>{%- endfor -%}
+        <div class="line__controls">
+          <label><span class="visually-hidden">{{ 'products.quantity' | t }}: {{ item.title | escape }}</span>
+            <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" data-line="{{ forloop.index }}">
+          </label>
+          <a href="{{ item.url_to_remove }}" data-remove="{{ forloop.index }}">{{ 'cart.remove' | t }}<span class="visually-hidden"> {{ item.title | escape }}</span></a>
+        </div>
+      </div>
+      <span class="line__price">{{ item.final_line_price | money }}</span>
+    </li>
+  {%- endfor -%}
+</ul>
